@@ -1,5 +1,5 @@
 import heroLogo from "../assets/hero.png";
-import "../styles/Navbar.css";
+import "../styles/navbar.css";
 
 function Navbar(){
 

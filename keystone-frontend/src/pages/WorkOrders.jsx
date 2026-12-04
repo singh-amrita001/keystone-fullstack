@@ -10,7 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { getWorkOrders } from "../services/workOrderService";
 import Sidebar from "../components/Sidebar";
  import Navbar from "../components/Navbar";
-import "../styles/WorkOrders.css";
+import "../styles/workOrders.css";
 
 
 
