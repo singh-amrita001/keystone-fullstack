@@ -1,296 +1,2293 @@
-/* ========================= */
-/* MAIN PAGE */
-/* ========================= */
+/* =========================================================
+   KEYSTONE — WORK ORDER LIST PAGE
+   Complete layout
+   Navbar + Sidebar + Work Orders
+   Light / Dark Mode
+   Responsive
+   ========================================================= */
 
-.workorders {
-  margin-left: 280px;
-  margin-top: 70px;
-  min-height: calc(100vh - 70px);
-  width: calc(100% - 280px);
 
-  padding: 35px;
+/* =========================================================
+   RESET
+   ========================================================= */
 
-  background: #0d1117;
-  color: #f0f6fc;
-
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+* {
+    box-sizing: border-box;
 }
 
-/* ========================= */
-/* HEADER */
-/* ========================= */
+
+/* =========================================================
+   PAGE BACKGROUND
+   ========================================================= */
+
+.workorders-layout {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99, 102, 241, 0.15),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(14, 165, 233, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(168, 85, 247, 0.10),
+            transparent 40%
+        ),
+        #f4f7fb;
+
+    color: #111827;
+
+    animation:
+        workOrdersPageFadeIn
+        0.7s
+        ease;
+}
+
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
+
+.workorders-page {
+    position: relative;
+    z-index: 1;
+
+    min-height: 100vh;
+
+    margin-left: 280px;
+
+    width: calc(100% - 280px);
+
+    padding:
+        105px
+        35px
+        50px;
+
+    overflow: hidden;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+}
+
+
+/* =========================================================
+   BACKGROUND DECORATION
+   ========================================================= */
+
+.workorders-page::before,
+.workorders-page::after {
+    content: "";
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    filter: blur(5px);
+
+    z-index: 0;
+}
+
+.workorders-page::before {
+    width: 280px;
+    height: 280px;
+
+    top: 80px;
+    right: 8%;
+
+    background:
+        rgba(99, 102, 241, 0.08);
+
+    animation:
+        workOrdersFloatingOrb
+        7s
+        ease-in-out
+        infinite;
+}
+
+.workorders-page::after {
+    width: 220px;
+    height: 220px;
+
+    bottom: 10%;
+    left: 20%;
+
+    background:
+        rgba(14, 165, 233, 0.07);
+
+    animation:
+        workOrdersFloatingOrb
+        9s
+        ease-in-out
+        infinite
+        reverse;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
 
 .workorders-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    position: relative;
+    z-index: 2;
 
-  margin-bottom: 32px;
+    max-width: 1500px;
+
+    margin:
+        0
+        auto
+        30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    animation:
+        workOrdersSlideDown
+        0.7s
+        ease;
 }
 
-.eyebrow {
-  color: #8b949e;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2px;
+
+/* =========================================================
+   HEADER CONTENT
+   ========================================================= */
+
+.header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.workorders-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    padding:
+        6px
+        12px;
+
+    border-radius: 30px;
+
+    color: #6366f1;
+
+    background:
+        rgba(99, 102, 241, 0.08);
+
+    border:
+        1px solid
+        rgba(99, 102, 241, 0.15);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(99, 102, 241, 0.08);
+
+    animation:
+        workOrdersBadgeGlow
+        2.5s
+        ease-in-out
+        infinite;
 }
 
 .workorders-header h1 {
-  margin-top: 8px;
-  font-size: 34px;
-  color: #f0f6fc;
+    margin: 0;
+
+    font-size: 38px;
+
+    font-weight: 800;
+
+    letter-spacing: -1.2px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #111827,
+            #4f46e5,
+            #7c3aed
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        workOrdersTitleReveal
+        0.8s
+        ease;
 }
 
 .workorders-header p {
-  margin-top: 8px;
-  color: #8b949e;
+    margin:
+        8px
+        0
+        0;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    animation:
+        workOrdersFadeIn
+        1s
+        ease;
 }
 
-/* ========================= */
-/* CREATE BUTTON */
-/* ========================= */
 
-.create-btn {
-  background: #238636;
-  color: white;
+/* =========================================================
+   TOTAL WORK ORDER STAT CARD
+   ========================================================= */
 
-  border: 1px solid #2ea043;
-  border-radius: 8px;
+.workorder-stat-card {
+    position: relative;
+    z-index: 2;
 
-  padding: 12px 20px;
+    display: flex;
 
-  font-size: 14px;
-  font-weight: 600;
+    align-items: center;
 
-  cursor: pointer;
+    gap: 14px;
 
-  transition: 0.2s;
+    min-width: 190px;
+
+    padding:
+        16px
+        20px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.97),
+            rgba(248, 250, 252, 0.94)
+        );
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 15px 35px
+        rgba(15, 23, 42, 0.08),
+        0 5px 15px
+        rgba(99, 102, 241, 0.05);
+
+    animation:
+        workOrdersCardAppear
+        0.8s
+        ease;
 }
 
-.create-btn:hover {
-  background: #2ea043;
-  transform: translateY(-2px);
+.stat-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #e0e7ff
+        );
+
+    color: #4f46e5;
+
+    font-size: 21px;
+
+    box-shadow:
+        0 7px 18px
+        rgba(79, 70, 229, 0.12);
 }
 
-/* ========================= */
-/* SEARCH BAR */
-/* ========================= */
+.stat-content {
+    display: flex;
 
-.workorder-tools {
-  display: flex;
-  gap: 15px;
+    flex-direction: column;
 
-  margin-bottom: 30px;
+    gap: 3px;
 }
 
-.workorder-tools input,
-.workorder-tools select {
-  background: #161b22;
-  color: #f0f6fc;
+.stat-content span {
+    color: #64748b;
 
-  border: 1px solid #30363d;
-  border-radius: 8px;
+    font-size: 11px;
 
-  padding: 12px 15px;
-
-  font-size: 14px;
+    font-weight: 700;
 }
 
-.workorder-tools input {
-  flex: 1;
+.stat-content strong {
+    color: #111827;
+
+    font-size: 23px;
+
+    font-weight: 800;
 }
 
-.workorder-tools input:focus,
-.workorder-tools select:focus {
-  outline: none;
-  border-color: #58a6ff;
 
-  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+/* =========================================================
+   FILTER CARD
+   ========================================================= */
+
+.workorder-filter-card {
+    position: relative;
+    z-index: 2;
+
+    max-width: 1500px;
+
+    margin:
+        0
+        auto
+        30px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.97),
+            rgba(248, 250, 252, 0.94)
+        );
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 25px 60px
+        rgba(15, 23, 42, 0.08),
+        0 8px 20px
+        rgba(99, 102, 241, 0.05);
+
+    animation:
+        workOrdersCardAppear
+        0.85s
+        ease;
 }
 
-/* ========================= */
-/* GRID */
-/* ========================= */
 
-.workorder-list {
-  display: grid;
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
 
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(320px, 1fr)
-  );
+.section-title {
+    display: flex;
 
-  gap: 20px;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 22px;
 }
 
-/* ========================= */
-/* CARD */
-/* ========================= */
+.section-icon {
+    width: 40px;
+    height: 40px;
 
-.workorder-card {
-  background: #161b22;
+    display: flex;
 
-  border: 1px solid #30363d;
+    align-items: center;
+    justify-content: center;
 
-  border-radius: 12px;
+    border-radius: 11px;
 
-  padding: 24px;
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #e0e7ff
+        );
 
-  transition: 0.25s ease;
+    color: #4f46e5;
+
+    font-size: 18px;
 }
 
-.workorder-card:hover {
-  border-color: #58a6ff;
+.section-title h2 {
+    margin: 0;
 
-  transform: translateY(-4px);
+    color: #111827;
 
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    font-size: 19px;
+
+    font-weight: 800;
 }
 
-.workorder-card h3 {
-  margin-top: 18px;
-  color: #f0f6fc;
-  font-size: 22px;
+.section-title p {
+    margin:
+        4px
+        0
+        0;
+
+    color: #64748b;
+
+    font-size: 12px;
 }
 
-.workorder-card p {
-  margin-top: 12px;
-  color: #8b949e;
-  line-height: 1.5;
+
+/* =========================================================
+   FILTERS
+   ========================================================= */
+
+.filters {
+    display: grid;
+
+    grid-template-columns:
+        minmax(280px, 1.5fr)
+        repeat(2, minmax(180px, 1fr));
+
+    gap: 18px;
 }
 
-.workorder-card b {
-  color: #c9d1d9;
+.filter-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    min-width: 0;
 }
 
-/* ========================= */
-/* STATUS */
-/* ========================= */
+.filter-group label {
+    color: #374151;
 
-.status-badge {
-  display: inline-block;
+    font-size: 12px;
 
-  padding: 6px 12px;
-
-  border-radius: 20px;
-
-  font-size: 12px;
-  font-weight: 600;
+    font-weight: 700;
 }
 
-.status-badge.open {
-  background: rgba(210, 153, 34, 0.2);
-  color: #d29922;
+.input-wrapper {
+    position: relative;
+
+    width: 100%;
 }
 
-.status-badge.in_progress {
-  background: rgba(56, 139, 253, 0.2);
-  color: #58a6ff;
+.input-icon {
+    position: absolute;
+
+    left: 13px;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    font-size: 13px;
+
+    pointer-events: none;
+
+    z-index: 2;
 }
 
-.status-badge.completed {
-  background: rgba(46, 160, 67, 0.2);
-  color: #3fb950;
+.filter-group input,
+.filter-group select {
+    width: 100%;
+
+    height: 45px;
+
+    padding:
+        0
+        13px;
+
+    border:
+        1px solid #dbe2ea;
+
+    border-radius: 11px;
+
+    background:
+        rgba(255, 255, 255, 0.96);
+
+    color: #111827;
+
+    font-size: 13px;
+
+    outline: none;
+
+    box-shadow:
+        inset 0 2px 5px
+        rgba(15, 23, 42, 0.025),
+        0 3px 10px
+        rgba(15, 23, 42, 0.03);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease,
+        background 0.25s ease;
 }
 
-.status-badge.closed {
-  background: rgba(139, 148, 158, 0.2);
-  color: #8b949e;
+.input-wrapper input {
+    padding-left: 38px;
 }
 
-/* ========================= */
-/* VIEW BUTTON */
-/* ========================= */
-
-.workorder-card button {
-  width: 100%;
-
-  margin-top: 20px;
-
-  padding: 12px;
-
-  background: #21262d;
-
-  color: #58a6ff;
-
-  border: 1px solid #30363d;
-
-  border-radius: 8px;
-
-  cursor: pointer;
-
-  transition: 0.2s;
+.filter-group input::placeholder {
+    color: #9ca3af;
 }
 
-.workorder-card button:hover {
-  background: #30363d;
+.filter-group input:hover,
+.filter-group select:hover {
+    border-color: #a5b4fc;
+
+    transform:
+        translateY(-1px);
 }
 
-/* ========================= */
-/* PAGINATION */
-/* ========================= */
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #6366f1;
 
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    background: #ffffff;
 
-  gap: 20px;
+    transform:
+        translateY(-2px);
 
-  margin-top: 40px;
+    box-shadow:
+        0 0 0 4px
+        rgba(99, 102, 241, 0.10),
+        0 10px 25px
+        rgba(99, 102, 241, 0.10);
 }
 
-.pagination button {
-  padding: 10px 20px;
-
-  background: #21262d;
-  color: #f0f6fc;
-
-  border: 1px solid #30363d;
-  border-radius: 8px;
-
-  cursor: pointer;
+.filter-group select {
+    cursor: pointer;
 }
 
-.pagination button:hover {
-  background: #30363d;
+
+/* =========================================================
+   TABLE CARD
+   ========================================================= */
+
+.workorder-table-card {
+    position: relative;
+    z-index: 2;
+
+    max-width: 1500px;
+
+    margin:
+        0
+        auto;
+
+    padding: 30px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.97),
+            rgba(248, 250, 252, 0.94)
+        );
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 25px 60px
+        rgba(15, 23, 42, 0.09),
+        0 8px 20px
+        rgba(99, 102, 241, 0.05);
+
+    animation:
+        workOrdersCardAppear
+        0.95s
+        ease;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
 }
 
-.pagination button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.workorder-table-card:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 32px 70px
+        rgba(15, 23, 42, 0.11);
 }
 
-.pagination span {
-  color: #8b949e;
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.table-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
 }
 
-/* ========================= */
-/* RESPONSIVE */
-/* ========================= */
+.table-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 5px;
+
+    padding:
+        5px
+        10px;
+
+    border-radius: 20px;
+
+    color: #64748b;
+
+    background:
+        #f1f5f9;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.table-header h2 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 21px;
+
+    font-weight: 800;
+}
+
+.table-header p {
+    margin:
+        6px
+        0
+        0;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   CREATE WORK ORDER BUTTON
+   ========================================================= */
+
+.primary-button {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 45px;
+
+    padding:
+        0
+        20px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6366f1,
+            #4f46e5
+        );
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    box-shadow:
+        0 7px 0 #3730a3,
+        0 13px 25px
+        rgba(79, 70, 229, 0.25);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.primary-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.35),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left 0.6s ease;
+}
+
+.primary-button:hover::before {
+    left: 130%;
+}
+
+.primary-button:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 9px 0 #3730a3,
+        0 18px 32px
+        rgba(79, 70, 229, 0.28);
+}
+
+.primary-button:active {
+    transform:
+        translateY(4px);
+
+    box-shadow:
+        0 3px 0 #3730a3;
+}
+
+
+/* =========================================================
+   TABLE CONTAINER
+   ========================================================= */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    border-radius: 15px;
+
+    border:
+        1px solid #e5e7eb;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 18px
+        rgba(15, 23, 42, 0.04);
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.table-container table {
+    width: max-content;
+
+    min-width: 1200px;
+
+    border-collapse:
+        separate;
+
+    border-spacing: 0;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TABLE HEAD
+   ========================================================= */
+
+.table-container thead {
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #eef2ff
+        );
+}
+
+.table-container th {
+    padding:
+        15px
+        16px;
+
+    text-align: left;
+
+    color: #475569;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
+
+    border-bottom:
+        1px solid #e2e8f0;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+.table-container td {
+    padding:
+        16px;
+
+    color: #475569;
+
+    background: #ffffff;
+
+    border-bottom:
+        1px solid #f1f5f9;
+
+    white-space: nowrap;
+
+    vertical-align: middle;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.table-container tbody tr {
+    animation:
+        workOrdersRowReveal
+        0.5s
+        ease
+        both;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.table-container tbody tr:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(15, 23, 42, 0.05);
+}
+
+.table-container tbody tr:hover td {
+    background:
+        #fafbff;
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   WORK ORDER ID
+   ========================================================= */
+
+.workorder-id {
+    display: inline-flex;
+
+    align-items: center;
+
+    min-height: 28px;
+
+    padding:
+        0
+        9px;
+
+    border-radius: 8px;
+
+    background:
+        #f1f5f9;
+
+    color: #475569;
+
+    font-size: 11px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   WORK ORDER NAME
+   ========================================================= */
+
+.workorder-name-cell {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.workorder-avatar {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #e0e7ff
+        );
+
+    color: #4f46e5;
+
+    font-size: 15px;
+
+    box-shadow:
+        0 5px 12px
+        rgba(79, 70, 229, 0.10);
+}
+
+.table-container td strong {
+    color: #111827;
+
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   ACTION COLUMN
+   ========================================================= */
+
+.table-container th:last-child,
+.table-container td:last-child {
+    min-width: 235px;
+
+    width: 235px;
+
+    position: sticky;
+
+    right: 0;
+
+    z-index: 3;
+}
+
+.table-container th:last-child {
+    background:
+        #eef2ff;
+
+    box-shadow:
+        -6px 0 12px
+        rgba(15, 23, 42, 0.04);
+}
+
+.table-container td:last-child {
+    background:
+        #ffffff;
+
+    box-shadow:
+        -6px 0 12px
+        rgba(15, 23, 42, 0.06);
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.action-buttons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ACTION BUTTON BASE
+   ========================================================= */
+
+.view-button,
+.edit-button,
+.delete-button {
+    min-height: 35px;
+
+    padding:
+        0
+        12px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* =========================================================
+   VIEW BUTTON
+   ========================================================= */
+
+.view-button {
+    border:
+        1px solid #bfdbfe;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #dbeafe
+        );
+
+    color: #2563eb;
+}
+
+.view-button:hover {
+    transform:
+        translateY(-3px);
+
+    background:
+        #dbeafe;
+
+    box-shadow:
+        0 8px 16px
+        rgba(37, 99, 235, 0.15);
+}
+
+
+/* =========================================================
+   EDIT BUTTON
+   ========================================================= */
+
+.edit-button {
+    border:
+        1px solid #fde68a;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffbeb,
+            #fef3c7
+        );
+
+    color: #b45309;
+}
+
+.edit-button:hover {
+    transform:
+        translateY(-3px);
+
+    background:
+        #fef3c7;
+
+    box-shadow:
+        0 8px 16px
+        rgba(180, 83, 9, 0.12);
+}
+
+
+/* =========================================================
+   DELETE BUTTON
+   ========================================================= */
+
+.delete-button {
+    border:
+        1px solid #fecaca;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1f2,
+            #ffe4e6
+        );
+
+    color: #dc2626;
+}
+
+.delete-button:hover {
+    transform:
+        translateY(-3px);
+
+    background:
+        #ffe4e6;
+
+    box-shadow:
+        0 8px 16px
+        rgba(220, 38, 38, 0.14);
+}
+
+
+/* =========================================================
+   STATUS / PRIORITY / SLA BADGES
+   ========================================================= */
+
+.status-badge,
+.priority-badge,
+.sla-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 27px;
+
+    padding:
+        0
+        9px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.status-new {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.status-assigned {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.status-in-progress {
+    background: #ecfeff;
+    color: #0891b2;
+}
+
+.status-on-hold {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.status-completed {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.status-closed {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.status-cancelled {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   PRIORITY
+   ========================================================= */
+
+.priority-low {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.priority-medium {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.priority-high {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.priority-critical {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   SLA
+   ========================================================= */
+
+.sla-on-time {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.sla-at-risk {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.sla-breached {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.empty-state {
+    min-height: 260px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    border:
+        1px dashed #dbe2ea;
+
+    border-radius: 15px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(99, 102, 241, 0.04),
+            transparent 65%
+        );
+
+    animation:
+        workOrdersFadeIn
+        0.5s
+        ease;
+}
+
+.empty-icon {
+    font-size: 32px;
+
+    margin-bottom: 8px;
+
+    opacity: 0.75;
+}
+
+.empty-state h3 {
+    margin:
+        0
+        0
+        5px;
+
+    color: #334155;
+
+    font-size: 18px;
+}
+
+.empty-state p {
+    max-width: 420px;
+
+    margin:
+        8px
+        0
+        0;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+.empty-load-button {
+    margin-top: 18px;
+
+    min-height: 38px;
+
+    padding:
+        0
+        16px;
+
+    border:
+        1px solid #c7d2fe;
+
+    border-radius: 9px;
+
+    background:
+        #eef2ff;
+
+    color: #4f46e5;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.empty-load-button:hover {
+    transform:
+        translateY(-2px);
+
+    background:
+        #e0e7ff;
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+.dark-theme .workorders-layout {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99, 102, 241, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(14, 165, 233, 0.14),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(168, 85, 247, 0.12),
+            transparent 40%
+        ),
+        #0b1120;
+
+    color: #e5e7eb;
+}
+
+
+/* =========================================================
+   DARK BACKGROUND LIGHTS
+   ========================================================= */
+
+.dark-theme .workorders-page::before {
+    background:
+        rgba(99, 102, 241, 0.10);
+}
+
+.dark-theme .workorders-page::after {
+    background:
+        rgba(14, 165, 233, 0.08);
+}
+
+
+/* =========================================================
+   DARK HEADER
+   ========================================================= */
+
+.dark-theme .workorders-eyebrow {
+    color: #a5b4fc;
+
+    background:
+        rgba(99, 102, 241, 0.14);
+
+    border-color:
+        rgba(129, 140, 248, 0.25);
+
+    box-shadow:
+        0 5px 20px
+        rgba(99, 102, 241, 0.12);
+}
+
+.dark-theme .workorders-header h1 {
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #a5b4fc,
+            #c4b5fd
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dark-theme .workorders-header p {
+    color: #94a3b8;
+}
+
+
+/* =========================================================
+   DARK STAT CARD
+   ========================================================= */
+
+.dark-theme .workorder-stat-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(15, 23, 42, 0.97)
+        );
+
+    border-color:
+        rgba(148, 163, 184, 0.12);
+
+    box-shadow:
+        0 20px 45px
+        rgba(0, 0, 0, 0.30);
+}
+
+.dark-theme .stat-icon {
+    background:
+        linear-gradient(
+            135deg,
+            #1e293b,
+            #312e81
+        );
+
+    color: #a5b4fc;
+}
+
+.dark-theme .stat-content span {
+    color: #94a3b8;
+}
+
+.dark-theme .stat-content strong {
+    color: #f8fafc;
+}
+
+
+/* =========================================================
+   DARK FILTER CARD
+   ========================================================= */
+
+.dark-theme .workorder-filter-card,
+.dark-theme .workorder-table-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(15, 23, 42, 0.97)
+        );
+
+    border-color:
+        rgba(148, 163, 184, 0.12);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0, 0, 0, 0.35),
+        0 10px 25px
+        rgba(99, 102, 241, 0.08);
+}
+
+.dark-theme .section-title h2 {
+    color: #f8fafc;
+}
+
+.dark-theme .section-title p {
+    color: #94a3b8;
+}
+
+.dark-theme .section-icon {
+    background:
+        linear-gradient(
+            135deg,
+            #1e293b,
+            #312e81
+        );
+
+    color: #a5b4fc;
+}
+
+.dark-theme .filter-group label {
+    color: #cbd5e1;
+}
+
+.dark-theme .filter-group input,
+.dark-theme .filter-group select {
+    background:
+        #111827;
+
+    border-color:
+        #334155;
+
+    color:
+        #f8fafc;
+}
+
+.dark-theme .filter-group input::placeholder {
+    color: #64748b;
+}
+
+.dark-theme .filter-group input:hover,
+.dark-theme .filter-group select:hover {
+    border-color:
+        #6366f1;
+
+    background:
+        #172033;
+}
+
+.dark-theme .filter-group input:focus,
+.dark-theme .filter-group select:focus {
+    border-color:
+        #818cf8;
+
+    background:
+        #111827;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(99, 102, 241, 0.16),
+        0 10px 25px
+        rgba(99, 102, 241, 0.12);
+}
+
+.dark-theme .filter-group select option {
+    background:
+        #111827;
+
+    color:
+        #f8fafc;
+}
+
+
+/* =========================================================
+   DARK TABLE HEADER
+   ========================================================= */
+
+.dark-theme .table-eyebrow {
+    color: #94a3b8;
+
+    background:
+        #1e293b;
+
+    border:
+        1px solid #334155;
+}
+
+.dark-theme .table-header h2 {
+    color: #f8fafc;
+}
+
+.dark-theme .table-header p {
+    color: #94a3b8;
+}
+
+
+/* =========================================================
+   DARK TABLE
+   ========================================================= */
+
+.dark-theme .table-container {
+    background:
+        #0f172a;
+
+    border-color:
+        #334155;
+
+    box-shadow:
+        0 5px 18px
+        rgba(0, 0, 0, 0.25);
+}
+
+.dark-theme .table-container thead {
+    background:
+        linear-gradient(
+            135deg,
+            #1e293b,
+            #172554
+        );
+}
+
+.dark-theme .table-container th {
+    color:
+        #cbd5e1;
+
+    border-bottom-color:
+        #334155;
+}
+
+.dark-theme .table-container td {
+    color:
+        #94a3b8;
+
+    background:
+        #111827;
+
+    border-bottom-color:
+        #1e293b;
+}
+
+.dark-theme .table-container td strong {
+    color:
+        #f1f5f9;
+}
+
+.dark-theme .table-container tbody tr:hover {
+    box-shadow:
+        0 8px 20px
+        rgba(0, 0, 0, 0.25);
+}
+
+.dark-theme .table-container tbody tr:hover td {
+    background:
+        #172033;
+
+    color:
+        #cbd5e1;
+}
+
+
+/* =========================================================
+   DARK ACTION COLUMN
+   ========================================================= */
+
+.dark-theme .table-container th:last-child {
+    background:
+        #172033;
+}
+
+.dark-theme .table-container td:last-child {
+    background:
+        #111827;
+
+    box-shadow:
+        -6px 0 12px
+        rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================================
+   DARK WORK ORDER ID
+   ========================================================= */
+
+.dark-theme .workorder-id {
+    background:
+        #1e293b;
+
+    color:
+        #cbd5e1;
+}
+
+
+/* =========================================================
+   DARK WORK ORDER AVATAR
+   ========================================================= */
+
+.dark-theme .workorder-avatar {
+    background:
+        linear-gradient(
+            135deg,
+            #1e293b,
+            #312e81
+        );
+
+    color:
+        #a5b4fc;
+}
+
+
+/* =========================================================
+   DARK VIEW BUTTON
+   ========================================================= */
+
+.dark-theme .view-button {
+    border-color:
+        rgba(96, 165, 250, 0.25);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(30, 64, 175, 0.30),
+            rgba(37, 99, 235, 0.20)
+        );
+
+    color:
+        #93c5fd;
+}
+
+.dark-theme .view-button:hover {
+    background:
+        rgba(37, 99, 235, 0.30);
+
+    box-shadow:
+        0 8px 16px
+        rgba(37, 99, 235, 0.25);
+}
+
+
+/* =========================================================
+   DARK EDIT BUTTON
+   ========================================================= */
+
+.dark-theme .edit-button {
+    border-color:
+        rgba(251, 191, 36, 0.25);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(146, 64, 14, 0.30),
+            rgba(180, 83, 9, 0.20)
+        );
+
+    color:
+        #fcd34d;
+}
+
+.dark-theme .edit-button:hover {
+    background:
+        rgba(180, 83, 9, 0.30);
+
+    box-shadow:
+        0 8px 16px
+        rgba(180, 83, 9, 0.25);
+}
+
+
+/* =========================================================
+   DARK DELETE BUTTON
+   ========================================================= */
+
+.dark-theme .delete-button {
+    border-color:
+        rgba(248, 113, 113, 0.25);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(127, 29, 29, 0.30),
+            rgba(153, 27, 27, 0.20)
+        );
+
+    color:
+        #fca5a5;
+}
+
+.dark-theme .delete-button:hover {
+    background:
+        rgba(153, 27, 27, 0.30);
+
+    box-shadow:
+        0 8px 16px
+        rgba(220, 38, 38, 0.25);
+}
+
+
+/* =========================================================
+   DARK EMPTY STATE
+   ========================================================= */
+
+.dark-theme .empty-state {
+    color:
+        #94a3b8;
+
+    border-color:
+        #334155;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(99, 102, 241, 0.08),
+            transparent 65%
+        );
+}
+
+.dark-theme .empty-state h3 {
+    color:
+        #e2e8f0;
+}
+
+.dark-theme .empty-state p {
+    color:
+        #94a3b8;
+}
+
+.dark-theme .empty-load-button {
+    background:
+        #1e293b;
+
+    border-color:
+        #475569;
+
+    color:
+        #a5b4fc;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+.table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background:
+        #f1f5f9;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background:
+        #cbd5e1;
+
+    border-radius:
+        10px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background:
+        #6366f1;
+}
+
+.dark-theme .table-container::-webkit-scrollbar-track {
+    background:
+        #0f172a;
+}
+
+.dark-theme .table-container::-webkit-scrollbar-thumb {
+    background:
+        #475569;
+}
+
+.dark-theme .table-container::-webkit-scrollbar-thumb:hover {
+    background:
+        #6366f1;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes workOrdersPageFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes workOrdersSlideDown {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes workOrdersTitleReveal {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(15px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+@keyframes workOrdersCardAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            rotateX(5deg)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            rotateX(0)
+            scale(1);
+    }
+}
+
+
+@keyframes workOrdersRowReveal {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateX(-12px)
+            translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateX(0)
+            translateY(0);
+    }
+}
+
+
+@keyframes workOrdersBadgeGlow {
+
+    0%,
+    100% {
+        box-shadow:
+            0 5px 15px
+            rgba(99, 102, 241, 0.08);
+    }
+
+    50% {
+        box-shadow:
+            0 8px 22px
+            rgba(99, 102, 241, 0.18);
+    }
+}
+
+
+@keyframes workOrdersFloatingOrb {
+
+    0%,
+    100% {
+        transform:
+            translate3d(0, 0, 0)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate3d(25px, -30px, 0)
+            scale(1.08);
+    }
+}
+
+
+@keyframes workOrdersFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .workorders-page {
+        margin-left: 230px;
+
+        width:
+            calc(100% - 230px);
+
+        padding-left: 28px;
+
+        padding-right: 28px;
+    }
+
+    .filters {
+        grid-template-columns:
+            1fr
+            1fr;
+    }
+
+    .filters .filter-group:first-child {
+        grid-column:
+            1 / -1;
+    }
+}
+
+
+/* =========================================================
+   SMALL TABLET
+   ========================================================= */
 
 @media (max-width: 900px) {
-  .workorders {
-    margin-left: 80px;
-    width: calc(100% - 80px);
-  }
 
-  .workorders-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-  }
+    .workorders-page {
+        margin-left: 80px;
 
-  .workorder-tools {
-    flex-direction: column;
-  }
+        width:
+            calc(100% - 80px);
+
+        padding:
+            95px
+            24px
+            40px;
+    }
+
+    .workorders-header {
+        align-items:
+            flex-start;
+    }
+
+    .workorders-header h1 {
+        font-size: 32px;
+    }
+
+    .workorder-stat-card {
+        min-width: 170px;
+    }
+
+    .filters {
+        grid-template-columns:
+            1fr;
+    }
+
+    .filters .filter-group:first-child {
+        grid-column:
+            auto;
+    }
+
+    .table-header {
+        align-items:
+            flex-start;
+
+        gap: 15px;
+    }
 }
 
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
 @media (max-width: 600px) {
-  .workorders {
-    margin-left: 0;
-    width: 100%;
-    padding: 20px;
-  }
+
+    .workorders-page {
+        margin-left: 0;
+
+        width: 100%;
+
+        padding:
+            85px
+            18px
+            30px;
+    }
+
+    .workorders-header {
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+    }
+
+    .workorders-header h1 {
+        font-size: 30px;
+    }
+
+    .workorders-header p {
+        font-size: 13px;
+    }
+
+    .workorder-stat-card {
+        width: 100%;
+    }
+
+    .workorder-filter-card,
+    .workorder-table-card {
+        padding: 20px;
+
+        border-radius: 18px;
+    }
+
+    .table-header {
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+    }
+
+    .table-header .primary-button {
+        width: 100%;
+    }
+
+    .action-buttons {
+        flex-direction:
+            row;
+    }
+}
+
+
+/* =========================================================
+   EXTRA SMALL
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .workorders-page {
+        padding-left: 12px;
+
+        padding-right: 12px;
+    }
+
+    .workorders-header h1 {
+        font-size: 26px;
+    }
+
+    .workorder-filter-card,
+    .workorder-table-card {
+        padding: 16px;
+    }
+
+    .section-title h2,
+    .table-header h2 {
+        font-size: 18px;
+    }
+
+    .action-buttons {
+        gap: 5px;
+    }
+
+    .view-button,
+    .edit-button,
+    .delete-button {
+        min-height: 32px;
+
+        padding:
+            0
+            9px;
+
+        font-size: 10px;
+    }
+
+    .table-container th,
+    .table-container td {
+        padding:
+            12px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+
+        scroll-behavior:
+            auto !important;
+    }
 }

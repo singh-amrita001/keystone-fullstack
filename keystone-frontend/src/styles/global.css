@@ -1,0 +1,688 @@
+﻿/* =========================================================
+   KEYSTONE â€” EDIT WORK ORDER
+   LIGHT + DARK MODE
+   3D + ANIMATED UI
+   Matched to Parts page style
+   ========================================================= */
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+.edit-workorder-layout {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(99,102,241,.15), transparent 35%),
+        radial-gradient(circle at 90% 20%, rgba(14,165,233,.12), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(168,85,247,.10), transparent 40%),
+        #f4f7fb;
+    color: #111827;
+    animation: editworkorderPageFadeIn .7s ease;
+}
+
+.edit-workorder-layout::before,
+.edit-workorder-layout::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(5px);
+    z-index: 0;
+}
+
+.edit-workorder-layout::before {
+    width: 280px;
+    height: 280px;
+    top: 80px;
+    right: 8%;
+    background: rgba(99,102,241,.08);
+    animation: editworkorderFloatingOrb 7s ease-in-out infinite;
+}
+
+.edit-workorder-layout::after {
+    width: 220px;
+    height: 220px;
+    bottom: 10%;
+    left: 20%;
+    background: rgba(14,165,233,.07);
+    animation: editworkorderFloatingOrb 9s ease-in-out infinite reverse;
+}
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+.edit-workorder-bg-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .30;
+    background-image:
+        linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+.edit-workorder-orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(5px);
+    z-index: 0;
+}
+
+.edit-workorder-orb-one {
+    width: 180px;
+    height: 180px;
+    top: 42%;
+    right: 10%;
+    background: rgba(168,85,247,.06);
+    animation: editworkorderFloatingOrb 11s ease-in-out infinite;
+}
+
+.edit-workorder-orb-two {
+    width: 140px;
+    height: 140px;
+    bottom: 15%;
+    left: 25%;
+    background: rgba(14,165,233,.06);
+    animation: editworkorderFloatingOrb 8s ease-in-out infinite reverse;
+}
+
+.edit-workorder-orb-three {
+    width: 120px;
+    height: 120px;
+    top: 18%;
+    left: 35%;
+    background: rgba(99,102,241,.05);
+    animation: editworkorderFloatingOrb 10s ease-in-out infinite;
+}
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
+.edit-workorder-page {
+    position: relative;
+    z-index: 2;
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    padding: 100px 35px 50px;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.edit-workorder-header {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 30px;
+    animation: editworkorderSlideDown .7s ease;
+}
+
+.edit-workorder-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 6px 12px;
+    border-radius: 30px;
+    color: #6366f1;
+    background: rgba(99,102,241,.08);
+    border: 1px solid rgba(99,102,241,.15);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px rgba(99,102,241,.08);
+    animation: editworkorderBadgeGlow 2.5s ease-in-out infinite;
+}
+
+.edit-workorder-header h1 {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #111827, #4f46e5, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: editworkorderTitleReveal .8s ease;
+}
+
+.edit-workorder-header p {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+    animation: editworkorderFadeIn 1s ease;
+}
+
+/* =========================================================
+   FORM CARD
+   ========================================================= */
+.edit-workorder-form-card {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(248,250,252,.92));
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow:
+        0 25px 60px rgba(15,23,42,.10),
+        0 10px 25px rgba(99,102,241,.06),
+        inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transform: translateZ(0);
+    animation: editworkorderCardAppear .8s ease;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.edit-workorder-form-card:hover {
+    transform: translateY(-4px) rotateX(.5deg);
+    box-shadow:
+        0 35px 75px rgba(15,23,42,.13),
+        0 15px 35px rgba(99,102,241,.09);
+}
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+.edit-workorder-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.edit-workorder-section-title h2 {
+    margin: 0;
+    color: #111827;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -.3px;
+}
+
+.edit-workorder-section-title p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.edit-workorder-section-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
+    color: #fff;
+    font-size: 17px;
+    box-shadow: 0 8px 18px rgba(99,102,241,.25);
+}
+
+/* =========================================================
+   FORM GRID / GROUP
+   ========================================================= */
+.edit-workorder-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 22px;
+    margin-bottom: 20px;
+}
+
+.edit-workorder-form-group {
+    position: relative;
+    min-width: 0;
+}
+
+.edit-workorder-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.edit-workorder-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+    transition: color .25s ease;
+}
+
+.edit-workorder-form-group input,
+.edit-workorder-form-group select,
+.edit-workorder-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dbe2ea;
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,.95);
+    color: #111827;
+    font-family: inherit;
+    font-size: 14px;
+    box-shadow:
+        inset 0 2px 5px rgba(15,23,42,.025),
+        0 3px 10px rgba(15,23,42,.03);
+    transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease, background .25s ease;
+}
+
+.edit-workorder-form-group input,
+.edit-workorder-form-group select {
+    height: 48px;
+    padding: 0 15px;
+}
+
+.edit-workorder-form-group textarea {
+    min-height: 120px;
+    padding: 13px 15px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.edit-workorder-form-group input::placeholder,
+.edit-workorder-form-group textarea::placeholder {
+    color: #9ca3af;
+}
+
+.edit-workorder-form-group input:hover,
+.edit-workorder-form-group select:hover,
+.edit-workorder-form-group textarea:hover {
+    border-color: #a5b4fc;
+    background: #fff;
+    transform: translateY(-1px);
+}
+
+.edit-workorder-form-group input:focus,
+.edit-workorder-form-group select:focus,
+.edit-workorder-form-group textarea:focus {
+    border-color: #6366f1;
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 0 4px rgba(99,102,241,.10),
+        0 10px 25px rgba(99,102,241,.10);
+}
+
+.edit-workorder-form-group:focus-within label {
+    color: #4f46e5;
+}
+
+.edit-workorder-form-group select {
+    cursor: pointer;
+}
+
+.edit-workorder-form-group input[readonly] {
+    background: #f8fafc;
+    color: #475569;
+    cursor: default;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.edit-workorder-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding-top: 5px;
+}
+
+.edit-workorder-cancel-button,
+.edit-workorder-submit-button {
+    min-height: 45px;
+    padding: 0 22px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.edit-workorder-cancel-button {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    box-shadow: 0 4px 10px rgba(15,23,42,.06);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.edit-workorder-cancel-button:hover {
+    background: #f8fafc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15,23,42,.10);
+}
+
+.edit-workorder-submit-button {
+    position: relative;
+    border: none;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: #fff;
+    overflow: hidden;
+    box-shadow:
+        0 7px 0 #3730a3,
+        0 13px 25px rgba(79,70,229,.25);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.edit-workorder-submit-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    transform: skewX(-20deg);
+    transition: left .6s ease;
+}
+
+.edit-workorder-submit-button:hover::before {
+    left: 130%;
+}
+
+.edit-workorder-submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 9px 0 #3730a3,
+        0 18px 32px rgba(79,70,229,.28);
+}
+
+.edit-workorder-submit-button:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 3px 0 #3730a3,
+        0 7px 15px rgba(79,70,229,.18);
+}
+
+.edit-workorder-cancel-button:disabled,
+.edit-workorder-submit-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================================
+   EMPTY / SPINNER
+   ========================================================= */
+.empty-state {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+    background: radial-gradient(circle, rgba(99,102,241,.04), transparent 65%);
+    animation: editworkorderFadeIn .5s ease;
+}
+
+.spinner {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 15px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: editworkorderSpinner .8s linear infinite;
+}
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+.dark-theme .edit-workorder-layout {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(99,102,241,.16), transparent 35%),
+        radial-gradient(circle at 90% 20%, rgba(14,165,233,.12), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(168,85,247,.10), transparent 40%),
+        #0f172a;
+    color: #e5e7eb;
+}
+
+.dark-theme .edit-workorder-bg-grid {
+    opacity: .22;
+}
+
+.dark-theme .edit-workorder-eyebrow {
+    color: #a5b4fc;
+    background: rgba(99,102,241,.12);
+    border-color: rgba(129,140,248,.25);
+}
+
+.dark-theme .edit-workorder-header h1 {
+    background: linear-gradient(135deg, #f8fafc, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dark-theme .edit-workorder-header p {
+    color: #94a3b8;
+}
+
+.dark-theme .edit-workorder-form-card {
+    background: linear-gradient(145deg, rgba(30,41,59,.97), rgba(15,23,42,.97));
+    border-color: rgba(148,163,184,.12);
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.35),
+        0 10px 25px rgba(99,102,241,.08);
+}
+
+.dark-theme .edit-workorder-section-title h2 {
+    color: #f8fafc;
+}
+
+.dark-theme .edit-workorder-section-title p {
+    color: #94a3b8;
+}
+
+.dark-theme .edit-workorder-form-group label {
+    color: #cbd5e1;
+}
+
+.dark-theme .edit-workorder-form-group:focus-within label {
+    color: #a5b4fc;
+}
+
+.dark-theme .edit-workorder-form-group input,
+.dark-theme .edit-workorder-form-group select,
+.dark-theme .edit-workorder-form-group textarea {
+    background: #111827;
+    border-color: #334155;
+    color: #f8fafc;
+    box-shadow:
+        inset 0 2px 5px rgba(0,0,0,.20),
+        0 3px 10px rgba(0,0,0,.12);
+}
+
+.dark-theme .edit-workorder-form-group input[readonly] {
+    background: #172033;
+    color: #cbd5e1;
+}
+
+.dark-theme .edit-workorder-form-group input::placeholder,
+.dark-theme .edit-workorder-form-group textarea::placeholder {
+    color: #64748b;
+}
+
+.dark-theme .edit-workorder-form-group input:hover,
+.dark-theme .edit-workorder-form-group select:hover,
+.dark-theme .edit-workorder-form-group textarea:hover {
+    border-color: #6366f1;
+    background: #172033;
+}
+
+.dark-theme .edit-workorder-form-group input:focus,
+.dark-theme .edit-workorder-form-group select:focus,
+.dark-theme .edit-workorder-form-group textarea:focus {
+    border-color: #818cf8;
+    background: #111827;
+}
+
+.dark-theme .edit-workorder-form-group select option {
+    background: #111827;
+    color: #f8fafc;
+}
+
+.dark-theme .edit-workorder-cancel-button {
+    background: #1e293b;
+    border-color: #475569;
+    color: #cbd5e1;
+}
+
+.dark-theme .edit-workorder-cancel-button:hover {
+    background: #334155;
+    color: #fff;
+}
+
+.dark-theme .edit-workorder-submit-button {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    box-shadow: 0 7px 0 #312e81, 0 13px 25px rgba(79,70,229,.30);
+}
+
+.dark-theme .empty-state {
+    color: #94a3b8;
+    background: radial-gradient(circle, rgba(99,102,241,.08), transparent 65%);
+}
+
+.dark-theme .spinner {
+    border-color: #334155;
+    border-top-color: #818cf8;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+    .edit-workorder-page {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .edit-workorder-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .edit-workorder-page {
+        margin-left: 0;
+        width: 100%;
+        padding: 85px 16px 35px;
+    }
+
+    .edit-workorder-header h1 {
+        font-size: 30px;
+    }
+
+    .edit-workorder-form-card {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .edit-workorder-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .edit-workorder-submit-button,
+    .edit-workorder-cancel-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .edit-workorder-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .edit-workorder-header h1 {
+        font-size: 26px;
+    }
+
+    .edit-workorder-header p {
+        font-size: 13px;
+    }
+
+    .edit-workorder-form-card {
+        padding: 16px;
+    }
+
+    .edit-workorder-section-title h2 {
+        font-size: 18px;
+    }
+
+    .edit-workorder-form-group input,
+    .edit-workorder-form-group select {
+        height: 45px;
+    }
+
+    .edit-workorder-form-group textarea {
+        min-height: 110px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .edit-workorder-layout,
+    .edit-workorder-header,
+    .edit-workorder-header h1,
+    .edit-workorder-header p,
+    .edit-workorder-form-card,
+    .edit-workorder-eyebrow,
+    .edit-workorder-orb {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@keyframes editworkorderPageFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes editworkorderSlideDown {
+    from { opacity: 0; transform: translateY(-25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes editworkorderTitleReveal {
+    from { opacity: 0; transform: translateY(15px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes editworkorderFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes editworkorderCardAppear {
+    from { opacity: 0; transform: translateY(35px) rotateX(5deg) scale(.98); }
+    to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+
+@keyframes editworkorderFloatingOrb {
+    0%,100% { transform: translate3d(0,0,0) scale(1); }
+    50% { transform: translate3d(25px,-30px,0) scale(1.08); }
+}
+
+@keyframes editworkorderBadgeGlow {
+    0%,100% { box-shadow: 0 5px 15px rgba(99,102,241,.08); }
+    50% { box-shadow: 0 8px 22px rgba(99,102,241,.18); }
+}
+
+@keyframes editworkorderSpinner {
+    to { transform: rotate(360deg); }
+}
+

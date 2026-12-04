@@ -1,0 +1,139 @@
+
+/* =====================================================
+   CUSTOMER SERVICE REQUEST PAGE
+   Uses the existing WorkOrder.css theme and components
+   ===================================================== */
+
+.customer-request-layout {
+  min-height: 100vh;
+}
+
+.customer-request-content {
+  position: relative;
+  z-index: 1;
+}
+
+.customer-request-content .workorder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.customer-request-card {
+  width: 100%;
+  max-width: 1050px;
+  margin: 24px auto 0;
+  box-sizing: border-box;
+}
+
+.customer-request-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.customer-request-description {
+  grid-column: 1 / -1;
+}
+
+.customer-request-description textarea {
+  width: 100%;
+  min-height: 145px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.customer-request-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.customer-request-actions button {
+  min-width: 155px;
+}
+
+.customer-request-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.customer-request-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 15px 17px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.customer-request-error {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.09);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.customer-request-success {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.customer-request-footer {
+  max-width: 1050px;
+  margin: 20px auto;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Dark theme */
+.dark-theme .customer-request-error {
+  color: #fca5a5;
+  background: rgba(127, 29, 29, 0.22);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.dark-theme .customer-request-success {
+  color: #6ee7b7;
+  background: rgba(6, 78, 59, 0.25);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.dark-theme .customer-request-footer {
+  color: #94a3b8;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+  .customer-request-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .customer-request-description {
+    grid-column: auto;
+  }
+
+  .customer-request-card {
+    margin-top: 18px;
+    padding: 20px;
+  }
+
+  .customer-request-actions {
+    flex-direction: column-reverse;
+  }
+
+  .customer-request-actions button {
+    width: 100%;
+  }
+
+  .customer-request-content .workorder-header {
+    align-items: flex-start;
+  }
+}

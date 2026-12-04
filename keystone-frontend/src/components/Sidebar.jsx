@@ -1,115 +1,189 @@
 import {
-  FaHome,
-  FaClipboardList,
-  FaUsers,
-  FaCog,
-  FaSignOutAlt
+    FaHome,
+    FaClipboardList,
+    FaUsers,
+    FaSignOutAlt,
+    FaBuilding,
+    FaMapMarkerAlt,
+    FaCogs,
+    FaTools,
+    FaClock,
+    FaColumns,
 } from "react-icons/fa";
 
 import {
-  useNavigate,
-  useLocation
+    useNavigate,
+    useLocation,
 } from "react-router-dom";
 
-import { logout } from "../services/authService";
+import {
+    logout,
+    getCurrentUser,
+} from "../services/authService";
 
 import "../styles/sidebar.css";
 
 function Sidebar() {
+    const navigate = useNavigate();
+    const location = useLocation();
 
-  const navigate = useNavigate();
+    // =========================
+    // CURRENT USER AND ROLE
+    // =========================
 
-  const location = useLocation();
+    const currentUser = getCurrentUser();
+    const role = (currentUser.role || "").toUpperCase();
+    const isCustomer = role === "CUSTOMER";
 
-  const handleLogout = () => {
+    // =========================
+    // LOGOUT
+    // =========================
 
-    logout();
+    const handleLogout = () => {
+        logout();
+        navigate("/");
+    };
 
-    navigate("/");
-  };
+    // =========================
+    // COMPLETE MENU
+    // =========================
 
-  return (
+    const menuItems = [
+        {
+            path: "/dashboard",
+            label: "Dashboard",
+            icon: <FaHome />,
+        },
+        {
+            path: "/customers",
+            label: "Customers",
+            icon: <FaBuilding />,
+        },
+        {
+            path: "/sites",
+            label: "Sites",
+            icon: <FaMapMarkerAlt />,
+        },
+        {
+            path: "/workorders",
+            label: "Work Orders",
+            icon: <FaClipboardList />,
+        },
 
-    <aside className="sidebar">
+        {
+    path: "/workorders/board",
+    label: "Kanban Board",
+    icon: <FaColumns />,
+},
+        {
+            path: "/parts",
+            label: "Parts",
+            icon: <FaCogs />,
+        },
+        {
+            path: "/part-usages",
+            label: "Part Usages",
+            icon: <FaTools />,
+        },
+        {
+            path: "/time-logs",
+            label: "Time Logs",
+            icon: <FaClock />,
+        },
+        {
+            path: "/users",
+            label: "Users",
+            icon: <FaUsers />,
+        },
+        
+    ];
 
-      <div className="sidebar-menu">
+    // =========================
+    // ROLE-BASED MENU
+    // =========================
 
-        {/* Dashboard */}
+ const isAdmin = role === "ADMIN";
 
-        <div
-          className={
-            location.pathname === "/dashboard"
-              ? "menu-item active"
-              : "menu-item"
-          }
-          onClick={() => navigate("/dashboard")}
-        >
-          <FaHome />
+const visibleMenuItems = isAdmin
+  ? menuItems
+  : isCustomer
+    ? menuItems.filter((item) =>
+        ["/dashboard", "/workorders"].includes(item.path)
+      )
+    : menuItems.filter((item) => item.path !== "/users");
 
-          <span>Dashboard</span>
-        </div>
+    // =========================
+    // ACTIVE MENU
+    // =========================
 
-        {/* Work Orders */}
+    const isActive = (path) => {
+        if (path === "/workorders") {
+            return location.pathname.startsWith("/workorders");
+        }
 
-        <div
-          className={
-            location.pathname.startsWith("/workorders")
-              ? "menu-item active"
-              : "menu-item"
-          }
-          onClick={() => navigate("/workorders")}
-        >
-          <FaClipboardList />
+        return location.pathname === path;
+    };
 
-          <span>Work Orders</span>
-        </div>
+    // =========================
+    // RENDER SIDEBAR
+    // =========================
 
-        {/* Users */}
+    return (
+        <aside className="sidebar">
+            {/* ANIMATED BACKGROUND */}
+            <div className="sidebar-bg-glow"></div>
+            <div className="sidebar-grid"></div>
 
-        <div
-          className={
-            location.pathname === "/users"
-              ? "menu-item active"
-              : "menu-item"
-          }
-          onClick={() => navigate("/users")}
-        >
-          <FaUsers />
+            {/* SIDEBAR CONTENT */}
+            <div className="sidebar-content">
+                {/* MAIN MENU */}
+                <div className="sidebar-menu">
+                    {visibleMenuItems.map((item) => (
+                        <button
+                            key={item.path}
+                            type="button"
+                            className={
+                                isActive(item.path)
+                                    ? "menu-item active"
+                                    : "menu-item"
+                            }
+                            onClick={() => navigate(item.path)}
+                        >
+                            {/* ICON */}
+                            <span className="menu-icon">
+                                {item.icon}
+                            </span>
 
-          <span>Users</span>
-        </div>
+                            {/* MENU NAME */}
+                            <span className="menu-text">
+                                {item.label}
+                            </span>
 
-        {/* Settings */}
+                            {/* ACTIVE INDICATOR */}
+                            {isActive(item.path) && (
+                                <span className="active-dot"></span>
+                            )}
+                        </button>
+                    ))}
+                </div>
 
-        <div
-          className={
-            location.pathname === "/settings"
-              ? "menu-item active"
-              : "menu-item"
-          }
-          onClick={() => navigate("/settings")}
-        >
-          <FaCog />
+                {/* LOGOUT */}
+                <button
+                    type="button"
+                    className="logout-btn"
+                    onClick={handleLogout}
+                >
+                    <span className="logout-icon">
+                        <FaSignOutAlt />
+                    </span>
 
-          <span>Settings</span>
-        </div>
-
-      </div>
-
-      {/* Logout */}
-
-      <button
-        className="logout-btn"
-        onClick={handleLogout}
-      >
-        <FaSignOutAlt />
-
-        <span>Logout</span>
-      </button>
-
-    </aside>
-
-  );
+                    <span className="logout-text">
+                        Logout
+                    </span>
+                </button>
+            </div>
+        </aside>
+    );
 }
 
 export default Sidebar;

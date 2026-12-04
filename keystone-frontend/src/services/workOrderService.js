@@ -1,95 +1,42 @@
-import api from "./api";
+import api from "./axios";
 
 
-const API_URL = "/workorders";
-
-
+// =====================================================
 // GET ALL WORK ORDERS
-
-export const getWorkOrders = (
-    page = 0,
-    status = "",
-    sortBy = "id"
-) => {
-
-
-    const params = {
-
-        page,
-        size: 5,
-        sortBy
-
-    };
-
-
-    // send status only when selected
-
-    if(status && status !== "ALL") {
-
-        params.status = status;
-
-    }
-
-
-    return api.get(
-        API_URL,
-        {
-            params
-        }
-    );
-
+// =====================================================
+export const getWorkOrders = (page = 0, status = "ALL", sortBy = "id") => {
+    return api.get("/workorders", {
+        params: {
+            page,
+            size: 100,
+            sortBy,
+            status,
+        },
+    });
 };
-
-
-
-
-// CREATE WORK ORDER
-
-export const createWorkOrder = (data) => {
-
-    return api.post(
-        API_URL,
-        data
-    );
-
-};
-
-
-
-
-// GET BY ID
 
 export const getWorkOrderById = (id) => {
-
-    return api.get(
-        `${API_URL}/${id}`
-    );
-
+    return api.get(`/workorders/${id}`);
 };
 
-
-
-
-// UPDATE
-
-export const updateWorkOrder = (id,data) => {
-
-    return api.put(
-        `${API_URL}/${id}`,
-        data
-    );
-
+export const createWorkOrder = (workOrderData) => {
+    return api.post("/workorders", workOrderData);
 };
 
+export const updateWorkOrder = (id, workOrderData) => {
+    return api.put(`/workorders/${id}`, workOrderData);
+};
 
-
-
-// DELETE
+export const updateWorkOrderStatus = (id, status) => {
+    return api.put(`/workorders/${id}/status`, null, {
+        params: {
+            status,
+        },
+    });
+};
 
 export const deleteWorkOrder = (id) => {
-
-    return api.delete(
-        `${API_URL}/${id}`
-    );
-
+    return api.delete(`/workorders/${id}`);
 };
+
+
