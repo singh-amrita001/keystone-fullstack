@@ -13,7 +13,7 @@ import {
 
 import { getDashboardStats } from "../services/dashboardService";
 
-import "../styles/Dashboard.css";
+import "../styles/dashboard.css";
 
 
 function Dashboard() {

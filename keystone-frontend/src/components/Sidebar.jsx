@@ -13,7 +13,7 @@ import {
 
 import { logout } from "../services/authService";
 
-import "../styles/Sidebar.css";
+import "../styles/sidebar.css";
 
 function Sidebar() {
 
