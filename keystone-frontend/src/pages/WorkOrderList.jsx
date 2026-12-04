@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import { getCurrentUser } from "../services/authService";
-import "../styles/WorkOrders.css";
+import "../styles/workOrders.css";
 
 const API_BASE_URL = "https://keystone-backend-afjc.onrender.com/api";
 
