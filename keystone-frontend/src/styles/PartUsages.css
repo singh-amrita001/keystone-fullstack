@@ -1,0 +1,1211 @@
+/* =========================================================
+   KEYSTONE - PART USAGES
+   Modern 3D + Animated UI
+   Matches PartUsages.jsx class names
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE LAYOUT
+   ========================================================= */
+
+.app-layout {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99, 102, 241, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(14, 165, 233, 0.10),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(168, 85, 247, 0.08),
+            transparent 40%
+        ),
+        #f4f7fb;
+    color: #111827;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    margin-left: 260px;
+    min-height: 100vh;
+    position: relative;
+}
+
+
+/* =========================================================
+   PAGE CONTENT
+   ========================================================= */
+
+.page-content {
+    padding: 100px 35px 50px;
+    max-width: 1500px;
+    margin: 0 auto;
+    animation: partUsagePageFadeIn 0.6s ease;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    animation: partUsageSlideDown 0.7s ease;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background:
+        linear-gradient(
+            135deg,
+            #111827,
+            #4f46e5,
+            #7c3aed
+        );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.page-header p {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.back-button {
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #e0e7ff
+        );
+    color: #4338ca;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow:
+        0 5px 15px rgba(79, 70, 229, 0.10);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.back-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 22px rgba(79, 70, 229, 0.16);
+}
+
+.back-button:active {
+    transform: translateY(1px);
+}
+
+
+/* =========================================================
+   SUCCESS / ERROR MESSAGES
+   ========================================================= */
+
+.error-message,
+.success-message {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    animation: partUsageFadeIn 0.4s ease;
+}
+
+.error-message {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    box-shadow:
+        0 5px 15px rgba(220, 38, 38, 0.06);
+}
+
+.success-message {
+    color: #047857;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    box-shadow:
+        0 5px 15px rgba(16, 185, 129, 0.06);
+}
+
+
+/* =========================================================
+   FORM CARD
+   ========================================================= */
+
+.form-card {
+    position: relative;
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.97),
+            rgba(248, 250, 252, 0.94)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.09),
+        0 10px 25px rgba(99, 102, 241, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    animation: partUsageCardAppear 0.7s ease;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.form-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 32px 70px rgba(15, 23, 42, 0.12),
+        0 14px 30px rgba(99, 102, 241, 0.08);
+}
+
+.form-card h2 {
+    margin: 0 0 25px;
+    font-size: 22px;
+    font-weight: 750;
+    color: #111827;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.form-card form {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.form-group {
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   INPUT + SELECT
+   ========================================================= */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 12px;
+
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.95);
+    color: #111827;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    box-shadow:
+        inset 0 2px 5px rgba(15, 23, 42, 0.025),
+        0 3px 10px rgba(15, 23, 42, 0.03);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: #a5b4fc;
+    transform: translateY(-1px);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #6366f1;
+    background: #ffffff;
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.10),
+        0 10px 25px rgba(99, 102, 241, 0.10);
+}
+
+
+/* =========================================================
+   READ ONLY TOTAL COST
+   ========================================================= */
+
+.form-group input[readonly] {
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #eef2ff
+        );
+
+    color: #4338ca;
+    font-weight: 800;
+    cursor: default;
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.form-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   FORM BUTTONS
+   ========================================================= */
+
+.form-actions button {
+    min-height: 45px;
+    padding: 0 22px;
+
+    border: none;
+    border-radius: 11px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+/* ADD / UPDATE */
+
+.form-actions button[type="submit"] {
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6366f1,
+            #4f46e5
+        );
+
+    color: white;
+
+    box-shadow:
+        0 6px 0 #3730a3,
+        0 12px 25px rgba(79, 70, 229, 0.24);
+}
+
+.form-actions button[type="submit"]:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 0 #3730a3,
+        0 18px 32px rgba(79, 70, 229, 0.28);
+}
+
+.form-actions button[type="submit"]:active {
+    transform: translateY(3px);
+
+    box-shadow:
+        0 3px 0 #3730a3,
+        0 7px 15px rgba(79, 70, 229, 0.18);
+}
+
+
+/* CANCEL */
+
+.form-actions button[type="button"] {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+
+    box-shadow:
+        0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+.form-actions button[type="button"]:hover {
+    background: #f8fafc;
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.10);
+}
+
+
+/* DISABLED */
+
+.form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   TABLE CARD
+   ========================================================= */
+
+.table-card {
+    position: relative;
+    padding: 26px;
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.97),
+            rgba(248, 250, 252, 0.94)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.09),
+        0 8px 20px rgba(99, 102, 241, 0.05);
+
+    animation: partUsageCardAppear 0.9s ease;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.table-header h2 {
+    margin: 0;
+
+    color: #111827;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+
+/* REFRESH BUTTON */
+
+.table-header button {
+    min-height: 38px;
+    padding: 0 15px;
+
+    border: 1px solid #c7d2fe;
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #e0e7ff
+        );
+
+    color: #4338ca;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.table-header button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 16px rgba(79, 70, 229, 0.14);
+}
+
+.table-header button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   TABLE CONTAINER
+   ========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.table-container table {
+    width: 100%;
+    min-width: 900px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.table-container thead {
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #eef2ff
+        );
+}
+
+.table-container th {
+    padding: 15px 16px;
+
+    text-align: left;
+
+    color: #475569;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+
+/* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+.table-container td {
+    padding: 15px 16px;
+
+    color: #475569;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.table-container tbody tr {
+    animation:
+        partUsageRowReveal
+        0.5s
+        ease
+        both;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.table-container tbody tr:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.table-container tbody tr:nth-child(2) {
+    animation-delay: 0.10s;
+}
+
+.table-container tbody tr:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.table-container tbody tr:nth-child(4) {
+    animation-delay: 0.20s;
+}
+
+.table-container tbody tr:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.table-container tbody tr:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.05);
+}
+
+.table-container tbody tr:hover td {
+    background: #fafbff;
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   TABLE ACTION BUTTONS
+   ========================================================= */
+
+.table-container td:last-child {
+    white-space: nowrap;
+}
+
+.table-container td button {
+    min-height: 32px;
+    padding: 0 11px;
+
+    margin-right: 6px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* EDIT */
+
+.table-container td button:first-child {
+    border: 1px solid #bfdbfe;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #dbeafe
+        );
+
+    color: #2563eb;
+}
+
+.table-container td button:first-child:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 15px rgba(37, 99, 235, 0.15);
+}
+
+
+/* DELETE */
+
+.table-container td button:last-child {
+    border: 1px solid #fecaca;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1f2,
+            #ffe4e6
+        );
+
+    color: #dc2626;
+}
+
+.table-container td button:last-child:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 15px rgba(220, 38, 38, 0.14);
+}
+
+
+/* =========================================================
+   EMPTY / LOADING TEXT
+   ========================================================= */
+
+.table-card > p {
+    min-height: 150px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+
+    color: #64748b;
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+.table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 20px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            90deg,
+            #a5b4fc,
+            #818cf8
+        );
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes partUsagePageFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes partUsageSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes partUsageCardAppear {
+    from {
+        opacity: 0;
+        transform:
+            translateY(30px)
+            scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+@keyframes partUsageRowReveal {
+    from {
+        opacity: 0;
+        transform:
+            translateX(-10px)
+            translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateX(0)
+            translateY(0);
+    }
+}
+
+@keyframes partUsageFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - 1100px
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .main-content {
+        margin-left: 220px;
+    }
+
+    .page-content {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .form-card form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        grid-column: auto;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - 768px
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .page-content {
+        padding:
+            85px
+            16px
+            35px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+    .back-button {
+        width: 100%;
+    }
+
+    .form-card,
+    .table-card {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-header button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - 480px
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .page-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .page-header p {
+        font-size: 13px;
+    }
+
+    .form-card,
+    .table-card {
+        padding: 16px;
+    }
+
+    .form-card h2 {
+        font-size: 19px;
+    }
+
+    .form-group input,
+    .form-group select {
+        min-height: 45px;
+        font-size: 13px;
+    }
+
+    .table-container th,
+    .table-container td {
+        padding: 12px;
+    }
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+.dark-theme .app-layout {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99, 102, 241, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(14, 165, 233, 0.14),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(168, 85, 247, 0.10),
+            transparent 40%
+        ),
+        #080d19;
+
+    color: #e5e7eb;
+}
+
+
+/* DARK HEADER */
+
+.dark-theme .page-header h1 {
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #a5b4fc,
+            #c4b5fd
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dark-theme .page-header p {
+    color: #94a3b8;
+}
+
+
+/* DARK BACK BUTTON */
+
+.dark-theme .back-button {
+    background:
+        linear-gradient(
+            135deg,
+            #1e1b4b,
+            #312e81
+        );
+
+    color: #c7d2fe;
+    border-color: #4338ca;
+}
+
+
+/* DARK FORM + TABLE */
+
+.dark-theme .form-card,
+.dark-theme .table-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 24, 39, 0.97),
+            rgba(15, 23, 42, 0.95)
+        );
+
+    border-color:
+        rgba(148, 163, 184, 0.12);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.38),
+        0 10px 30px rgba(79, 70, 229, 0.08);
+}
+
+
+/* DARK FORM TITLE */
+
+.dark-theme .form-card h2,
+.dark-theme .table-header h2 {
+    color: #f8fafc;
+}
+
+
+/* DARK LABEL */
+
+.dark-theme .form-group label {
+    color: #cbd5e1;
+}
+
+
+/* DARK INPUT */
+
+.dark-theme .form-group input,
+.dark-theme .form-group select {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: #334155;
+}
+
+.dark-theme .form-group input:focus,
+.dark-theme .form-group select:focus {
+    background: #0f172a;
+    border-color: #818cf8;
+}
+
+
+/* DARK TOTAL */
+
+.dark-theme .form-group input[readonly] {
+    background: #111827;
+    color: #a5b4fc;
+}
+
+
+/* DARK CANCEL */
+
+.dark-theme .form-actions button[type="button"] {
+    background: #111827;
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+.dark-theme .form-actions button[type="button"]:hover {
+    background: #1e293b;
+}
+
+
+/* DARK TABLE */
+
+.dark-theme .table-container {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+.dark-theme .table-container thead {
+    background:
+        linear-gradient(
+            135deg,
+            #111827,
+            #1e1b4b
+        );
+}
+
+.dark-theme .table-container th {
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+.dark-theme .table-container td {
+    color: #cbd5e1;
+    border-color: #1e293b;
+}
+
+.dark-theme .table-container tbody tr:hover td {
+    background: #172033;
+}
+
+
+/* DARK REFRESH */
+
+.dark-theme .table-header button {
+    background:
+        linear-gradient(
+            135deg,
+            #1e1b4b,
+            #312e81
+        );
+
+    color: #c7d2fe;
+    border-color: #4338ca;
+}
+
+
+/* DARK EMPTY */
+
+.dark-theme .table-card > p {
+    color: #94a3b8;
+}
+
+
+/* DARK SCROLLBAR */
+
+.dark-theme .table-container::-webkit-scrollbar-track {
+    background: #1e293b;
+}
+
+.dark-theme .table-container::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            90deg,
+            #6366f1,
+            #818cf8
+        );
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+
+    /* Pagination Controls */
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 16px 0;
+  flex-wrap: wrap;
+}
+
+.pagination-controls span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color, #374151);
+}
+
+.pagination-controls button {
+  padding: 9px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pagination-controls button:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .pagination-controls {
+    gap: 10px;
+  }
+
+  .pagination-controls button {
+    padding: 8px 12px;
+  }
+}
+}
+

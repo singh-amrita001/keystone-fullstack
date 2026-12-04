@@ -1,63 +1,212 @@
 import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate,
 } from "react-router-dom";
 
-import Login from "./pages/Login";
+// =====================================================
+// AUTH
+// =====================================================
+
+import Home from "./pages/Home";
+import SignIn from "./pages/SignIn";
 import Register from "./pages/Register";
+
+// =====================================================
+// DASHBOARD
+// =====================================================
+
 import Dashboard from "./pages/Dashboard";
+
+// =====================================================
+// WORK ORDERS
+// =====================================================
+
+import WorkOrderList from "./pages/WorkOrderList.jsx";
 import WorkOrders from "./pages/WorkOrders";
 import WorkOrderDetails from "./pages/WorkOrderDetails";
-import CreateWorkOrder from "./pages/CreateWorkOrder";
 import EditWorkOrder from "./pages/EditWorkOrder";
+import CustomerRequestService from "./pages/CustomerRequestService";
+
+// =====================================================
+// KANBAN BOARD
+// =====================================================
+import KanbanBoard from "./pages/KanbanBoard";
+
+
+// =====================================================
+// CUSTOMERS & SITES
+// =====================================================
+
+import Customers from "./pages/Customers";
+import Sites from "./pages/Sites";
+
+// =====================================================
+// PARTS
+// =====================================================
+
+import Part from "./pages/Part";
+import PartUsages from "./pages/PartUsages";
+
+// =====================================================
+// TIME LOGS
+// =====================================================
+
+import TimeLog from "./pages/TimeLogs";
+
+// =====================================================
+// USERS
+// =====================================================
+
 import Users from "./pages/Users";
+
+// =====================================================
+// PROFILE & SETTINGS
+// =====================================================
+
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 
 function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
+    return (
+        <BrowserRouter>
+            <Routes>
 
-        <Route path="/" element={<Login />} />
+                {/* HOME / AUTH */}
 
-        <Route path="/register" element={<Register />} />
+                <Route
+                    path="/"
+                    element={<Home />}
+                />
 
-        <Route path="/dashboard" element={<Dashboard />} />
+                <Route
+                    path="/signin"
+                    element={<SignIn />}
+                />
 
-        <Route path="/workorders" element={<WorkOrders />} />
+                <Route
+                    path="/register"
+                    element={<Register />}
+                />
 
-        <Route
-          path="/workorders/:id"
-          element={<WorkOrderDetails />}
-        />
+                {/* DASHBOARD */}
 
-        <Route
-          path="/workorders/create"
-          element={<CreateWorkOrder />}
-        />
+                <Route
+                    path="/dashboard"
+                    element={<Dashboard />}
+                />
 
-        <Route
-          path="/workorders/edit/:id"
-          element={<EditWorkOrder />}
-        />
+                {/* CUSTOMERS */}
 
-        <Route path="/users" element={<Users />} />
+                <Route
+                    path="/customers"
+                    element={<Customers />}
+                />
 
-        <Route path="/profile" element={<Profile />} />
+                {/* SITES */}
 
-        <Route path="/settings" element={<Settings />} />
+                <Route
+                    path="/sites"
+                    element={<Sites />}
+                />
 
-        <Route
-          path="*"
-          element={<Navigate to="/" />}
-        />
+                {/* WORK ORDER LIST */}
 
-      </Routes>
-    </BrowserRouter>
-  );
+                <Route
+                    path="/workorders"
+                    element={<WorkOrderList />}
+                />
+
+                {/* CUSTOMER REQUEST SERVICE */}
+
+                <Route
+                    path="/workorders/request"
+                    element={<CustomerRequestService />}
+                />
+
+                {/* CREATE WORK ORDER */}
+
+                <Route
+                    path="/workorders/create"
+                    element={<WorkOrders />}
+                />
+
+                {/* EDIT WORK ORDER */}
+
+                <Route
+                    path="/workorders/edit/:id"
+                    element={<EditWorkOrder />}
+                />
+
+                {/* VIEW WORK ORDER */}
+
+                <Route
+                    path="/workorders/:id"
+                    element={<WorkOrderDetails />}
+                />
+                 {/* KANBAN BOARD */}
+                 <Route
+    path="/workorders/board"
+    element={<KanbanBoard />}
+/>
+                {/* PARTS */}
+
+                <Route
+                    path="/parts"
+                    element={<Part />}
+                />
+
+                {/* PART USAGES */}
+
+                <Route
+                    path="/part-usages"
+                    element={<PartUsages />}
+                />
+
+                {/* TIME LOGS */}
+
+                <Route
+                    path="/time-logs"
+                    element={<TimeLog />}
+                />
+
+                {/* USERS */}
+
+                <Route
+                    path="/users"
+                    element={<Users />}
+                />
+
+                {/* PROFILE */}
+
+                <Route
+                    path="/profile"
+                    element={<Profile />}
+                />
+
+                {/* SETTINGS */}
+
+                <Route
+                    path="/settings"
+                    element={<Settings />}
+                />
+
+                {/* 404 - REDIRECT TO HOME */}
+
+                <Route
+                    path="*"
+                    element={
+                        <Navigate
+                            to="/"
+                            replace
+                        />
+                    }
+                />
+
+            </Routes>
+        </BrowserRouter>
+    );
 }
 
 export default App;

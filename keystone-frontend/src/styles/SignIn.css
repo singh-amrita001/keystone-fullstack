@@ -1,0 +1,1128 @@
+/* =========================================================
+   KEYSTONE 3D SIGN IN PAGE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.signin-page {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(88, 166, 255, 0.18),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(35, 134, 54, 0.12),
+            transparent 30%
+        ),
+        #05080d;
+
+    color: #f0f6fc;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+}
+
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+
+.signin-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   GLOW ORBS
+   ========================================================= */
+
+.signin-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(4px);
+    opacity: 0.5;
+    animation: orbFloat 10s ease-in-out infinite;
+}
+
+.orb-one {
+    width: 300px;
+    height: 300px;
+
+    left: 8%;
+    top: 10%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(88, 166, 255, 0.28),
+            transparent 70%
+        );
+}
+
+.orb-two {
+    width: 350px;
+    height: 350px;
+
+    right: 8%;
+    bottom: 5%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(35, 134, 54, 0.22),
+            transparent 70%
+        );
+
+    animation-delay: -3s;
+}
+
+.orb-three {
+    width: 180px;
+    height: 180px;
+
+    left: 45%;
+    top: 40%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(88, 166, 255, 0.14),
+            transparent 70%
+        );
+
+    animation-delay: -6s;
+}
+
+@keyframes orbFloat {
+
+    0%,
+    100% {
+        transform:
+            translate3d(0, 0, 0)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate3d(40px, -35px, 0)
+            scale(1.12);
+    }
+}
+
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black 20%,
+            black 80%,
+            transparent
+        );
+
+    opacity: 0.45;
+}
+
+
+/* =========================================================
+   FLOATING CUBES
+   ========================================================= */
+
+.floating-cube {
+    position: absolute;
+
+    width: 55px;
+    height: 55px;
+
+    border: 1px solid rgba(88, 166, 255, 0.35);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(88, 166, 255, 0.08),
+            rgba(35, 134, 54, 0.04)
+        );
+
+    box-shadow:
+        0 0 30px rgba(88, 166, 255, 0.08);
+
+    transform:
+        rotateX(55deg)
+        rotateZ(45deg);
+
+    animation: cubeFloat 8s ease-in-out infinite;
+}
+
+.cube-one {
+    top: 17%;
+    left: 5%;
+}
+
+.cube-two {
+    right: 8%;
+    top: 18%;
+
+    width: 40px;
+    height: 40px;
+
+    animation-delay: -2s;
+}
+
+.cube-three {
+    bottom: 15%;
+    left: 45%;
+
+    width: 30px;
+    height: 30px;
+
+    animation-delay: -5s;
+}
+
+@keyframes cubeFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotateX(55deg)
+            rotateZ(45deg);
+    }
+
+    50% {
+        transform:
+            translateY(-25px)
+            rotateX(75deg)
+            rotateZ(90deg);
+    }
+}
+
+
+/* =========================================================
+   BACK HOME
+   ========================================================= */
+
+.back-home {
+    position: absolute;
+
+    top: 28px;
+    left: 35px;
+
+    z-index: 20;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    background:
+        rgba(13, 17, 23, 0.55);
+
+    backdrop-filter: blur(12px);
+
+    color: #8b949e;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    color: #58a6ff;
+
+    border-color:
+        rgba(88, 166, 255, 0.4);
+
+    transform:
+        translateX(4px);
+}
+
+
+/* =========================================================
+   LEFT BRAND
+   ========================================================= */
+
+.signin-brand {
+    width: 50%;
+
+    min-height: 100vh;
+
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 70px;
+}
+
+.brand-3d {
+    width: 100%;
+    max-width: 520px;
+
+    text-align: center;
+
+    perspective: 1000px;
+
+    animation:
+        brandAppear 1s ease forwards;
+}
+
+@keyframes brandAppear {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(35px)
+            rotateX(8deg);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            rotateX(0);
+    }
+}
+
+
+/* =========================================================
+   3D LOGO
+   ========================================================= */
+
+.brand-logo-3d {
+    width: 125px;
+    height: 125px;
+
+    margin:
+        0 auto 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 32px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #58a6ff 0%,
+            #238636 100%
+        );
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    box-shadow:
+        0 25px 60px
+            rgba(0, 0, 0, 0.45),
+        0 0 70px
+            rgba(88, 166, 255, 0.22);
+
+    animation:
+        logo3d 5s ease-in-out infinite;
+}
+
+.brand-logo-3d::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -12px;
+
+    border-radius: 38px;
+
+    border:
+        1px solid
+        rgba(88, 166, 255, 0.35);
+
+    transform:
+        translateZ(-20px);
+}
+
+.brand-logo-3d::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.35),
+            transparent 40%
+        );
+
+    pointer-events: none;
+}
+
+.brand-logo-3d span {
+    font-size: 68px;
+    font-weight: 900;
+
+    color: white;
+
+    text-shadow:
+        0 6px 15px
+        rgba(0, 0, 0, 0.3);
+
+    transform:
+        translateZ(25px);
+}
+
+@keyframes logo3d {
+
+    0%,
+    100% {
+        transform:
+            rotateY(-8deg)
+            rotateX(4deg)
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            rotateY(8deg)
+            rotateX(-4deg)
+            translateY(-14px);
+    }
+}
+
+
+/* =========================================================
+   BRAND TEXT
+   ========================================================= */
+
+.brand-3d h1 {
+    font-size: 58px;
+
+    margin: 0 0 12px;
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #58a6ff
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-3d > p {
+    color: #8b949e;
+
+    font-size: 18px;
+
+    line-height: 1.6;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   FEATURES
+   ========================================================= */
+
+.signin-features {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    text-align: left;
+}
+
+.feature-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 13px 16px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.07);
+
+    background:
+        rgba(22, 27, 34, 0.45);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 12px;
+
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform:
+        translateX(8px)
+        translateY(-2px);
+
+    border-color:
+        rgba(88, 166, 255, 0.3);
+
+    background:
+        rgba(22, 27, 34, 0.75);
+}
+
+.feature-card > span {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background:
+        rgba(88, 166, 255, 0.1);
+
+    color: #58a6ff;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+.feature-card strong {
+    display: block;
+
+    color: #f0f6fc;
+
+    font-size: 13px;
+
+    margin-bottom: 3px;
+}
+
+.feature-card small {
+    color: #6e7681;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+   ========================================================= */
+
+.signin-form-section {
+    width: 50%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    z-index: 3;
+
+    padding: 50px;
+}
+
+
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.signin-card {
+    width: 100%;
+    max-width: 450px;
+
+    position: relative;
+
+    padding: 1px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(88, 166, 255, 0.45),
+            rgba(255,255,255,0.08),
+            rgba(35, 134, 54, 0.3)
+        );
+
+    box-shadow:
+        0 35px 100px
+        rgba(0, 0, 0, 0.55),
+
+        0 0 80px
+        rgba(88, 166, 255, 0.07);
+
+    transform-style: preserve-3d;
+
+    animation:
+        cardAppear 0.9s
+        cubic-bezier(0.2, 0.8, 0.2, 1)
+        forwards;
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(40px)
+            rotateX(8deg)
+            scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            rotateX(0)
+            scale(1);
+    }
+}
+
+.signin-card-content {
+    padding: 42px;
+
+    border-radius: 23px;
+
+    background:
+        rgba(13, 17, 23, 0.88);
+
+    backdrop-filter:
+        blur(25px);
+}
+
+
+/* =========================================================
+   CARD GLOW
+   ========================================================= */
+
+.signin-card-glow {
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    right: -40px;
+    top: -40px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(88, 166, 255, 0.25);
+
+    filter: blur(55px);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   CARD LOGO
+   ========================================================= */
+
+.signin-card-logo {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #58a6ff,
+            #238636
+        );
+
+    font-size: 25px;
+
+    font-weight: 900;
+
+    box-shadow:
+        0 12px 30px
+        rgba(88, 166, 255, 0.18);
+
+    margin-bottom: 25px;
+
+    animation:
+        cardLogoFloat 4s
+        ease-in-out infinite;
+}
+
+@keyframes cardLogoFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.signin-heading > span {
+    color: #58a6ff;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.signin-heading h2 {
+    margin:
+        8px 0 5px;
+
+    font-size: 36px;
+
+    letter-spacing: -1px;
+}
+
+.signin-heading p {
+    margin:
+        0 0 30px;
+
+    color: #8b949e;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #c9d1d9;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    color: #58a6ff;
+
+    font-size: 13px;
+
+    z-index: 2;
+}
+
+.input-wrapper input {
+    width: 100%;
+
+    height: 50px;
+
+    padding:
+        0 15px 0 45px;
+
+    background:
+        rgba(5, 8, 13, 0.8);
+
+    border:
+        1px solid
+        #30363d;
+
+    border-radius: 11px;
+
+    color: #f0f6fc;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.input-wrapper input::placeholder {
+    color: #6e7681;
+}
+
+.input-wrapper input:focus {
+    border-color: #58a6ff;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(88, 166, 255, 0.08),
+
+        0 0 25px
+        rgba(88, 166, 255, 0.06);
+
+    transform:
+        translateY(-1px);
+}
+
+
+/* =========================================================
+   ERROR
+   ========================================================= */
+
+.signin-error {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 12px;
+
+    margin:
+        5px 0 18px;
+
+    border-radius: 10px;
+
+    background:
+        rgba(248, 81, 73, 0.08);
+
+    border:
+        1px solid
+        rgba(248, 81, 73, 0.4);
+
+    color: #ff7b72;
+
+    font-size: 13px;
+}
+
+.signin-error span {
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f85149;
+
+    color: white;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.signin-button {
+    width: 100%;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #238636,
+            #2ea043
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 15px 35px
+        rgba(35, 134, 54, 0.2);
+
+    transition:
+        0.3s ease;
+}
+
+.signin-button:hover:not(:disabled) {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 20px 45px
+        rgba(35, 134, 54, 0.32);
+}
+
+.button-arrow {
+    font-size: 20px;
+
+    transition: 0.3s;
+}
+
+.signin-button:hover
+.button-arrow {
+    transform:
+        translateX(5px);
+}
+
+.signin-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   REGISTER
+   ========================================================= */
+
+.signin-register {
+    margin-top: 25px;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    color: #8b949e;
+}
+
+.signin-register button {
+    margin-left: 5px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #58a6ff;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.signin-register button:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   SECURITY
+   ========================================================= */
+
+.secure-text {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 28px;
+
+    color: #6e7681;
+
+    font-size: 11px;
+}
+
+.secure-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #3fb950;
+
+    box-shadow:
+        0 0 10px
+        rgba(63, 185, 80, 0.8);
+
+    animation:
+        securePulse 2s
+        infinite;
+}
+
+@keyframes securePulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .signin-brand {
+        padding: 40px;
+    }
+
+    .brand-3d h1 {
+        font-size: 45px;
+    }
+
+    .brand-logo-3d {
+        width: 100px;
+        height: 100px;
+    }
+
+    .brand-logo-3d span {
+        font-size: 55px;
+    }
+
+    .signin-form-section {
+        padding: 30px;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .signin-page {
+        display: block;
+    }
+
+    .signin-brand {
+        display: none;
+    }
+
+    .signin-form-section {
+        width: 100%;
+        min-height: 100vh;
+
+        padding:
+            80px 20px 30px;
+    }
+
+    .signin-card {
+        max-width: 450px;
+    }
+
+    .back-home {
+        top: 20px;
+        left: 20px;
+    }
+
+    .floating-cube {
+        opacity: 0.4;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .signin-form-section {
+        padding:
+            75px 15px 20px;
+    }
+
+    .signin-card-content {
+        padding: 30px 22px;
+    }
+
+    .signin-heading h2 {
+        font-size: 30px;
+    }
+
+    .signin-card {
+        border-radius: 20px;
+    }
+
+    .signin-card-content {
+        border-radius: 19px;
+    }
+}
+

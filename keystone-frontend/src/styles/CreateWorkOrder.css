@@ -1,351 +1,1146 @@
-/* ============================= */
-/* RESET */
-/* ============================= */
+/* =========================================================
+   KEYSTONE - CREATE WORK ORDER
+   PREMIUM MODERN UI
+   LIGHT + DARK MODE
+   ========================================================= */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+.workorder-layout,
+.workorder-layout *,
+.workorder-layout *::before,
+.workorder-layout *::after {
+    box-sizing: border-box;
+}
+
+.workorder-layout {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
 }
 
 
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
 
-/* ============================= */
-/* PAGE */
-/* ============================= */
+.workorder-page {
+    min-height: 100vh;
+    margin-left: 230px;
+    padding: 95px 42px 70px;
 
+    position: relative;
+    overflow-x: hidden;
 
-.create-workorder-page {
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(99, 102, 241, 0.10),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(14, 165, 233, 0.10),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #f8fafc 0%,
+            #eef4ff 48%,
+            #f8fafc 100%
+        );
 
- margin-left:280px;
+    color: #172033;
 
-width:calc(100% - 280px);
-
-min-height:100vh;
-
-padding:40px;
-
-background:#0d1117;
-
-color:#f0f6fc;
-
-  
+    animation: createPageFade 0.65s ease;
 }
 
 
+/* =========================================================
+   BACKGROUND GRID
+   ========================================================= */
 
-/* ============================= */
-/* HEADER */
-/* ============================= */
+.workorder-bg-grid {
+    position: absolute;
+    inset: 0;
 
+    background-image:
+        linear-gradient(
+            rgba(99, 102, 241, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(99, 102, 241, 0.035) 1px,
+            transparent 1px
+        );
 
-.create-header {
+    background-size: 45px 45px;
 
-    width: 700px;
-
-    margin-bottom: 30px;
+    pointer-events: none;
+    z-index: 0;
 }
 
 
-.eyebrow{
+/* =========================================================
+   FLOATING ORBS
+   ========================================================= */
 
-    color:#8b949e;
+.workorder-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(2px);
+    opacity: 0.55;
+}
 
-    font-size:12px;
+.workorder-orb-one {
+    width: 300px;
+    height: 300px;
 
-    letter-spacing:2px;
+    top: 80px;
+    right: 8%;
 
-    font-weight:600;
+    background:
+        radial-gradient(
+            circle,
+            rgba(99, 102, 241, 0.20),
+            rgba(99, 102, 241, 0.03) 65%,
+            transparent 70%
+        );
 
+    animation: orbFloatOne 9s ease-in-out infinite;
+}
+
+.workorder-orb-two {
+    width: 220px;
+    height: 220px;
+
+    top: 48%;
+    left: 2%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(14, 165, 233, 0.17),
+            rgba(14, 165, 233, 0.03) 65%,
+            transparent 70%
+        );
+
+    animation: orbFloatTwo 11s ease-in-out infinite;
+}
+
+.workorder-orb-three {
+    width: 180px;
+    height: 180px;
+
+    right: 18%;
+    bottom: 5%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(168, 85, 247, 0.14),
+            rgba(168, 85, 247, 0.02) 65%,
+            transparent 70%
+        );
+
+    animation: orbFloatThree 10s ease-in-out infinite;
 }
 
 
+/* =========================================================
+   HEADER
+   ========================================================= */
 
-.create-header h1{
+.workorder-header {
+    position: relative;
+    z-index: 2;
 
-    margin-top:15px;
+    max-width: 1100px;
+    margin: 0 auto 28px;
 
-    font-size:34px;
-
-    color:#f0f6fc;
-
+    animation: headerSlideDown 0.7s ease;
 }
 
+.workorder-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 
+    margin-bottom: 10px;
 
-.create-header p{
+    padding: 7px 13px;
 
-    margin-top:10px;
+    border-radius: 999px;
 
-    color:#8b949e;
+    background: rgba(99, 102, 241, 0.09);
+    border: 1px solid rgba(99, 102, 241, 0.16);
 
+    color: #4f46e5;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
 }
 
+.workorder-eyebrow::before {
+    content: "";
 
+    width: 7px;
+    height: 7px;
 
-/* ============================= */
-/* CARD */
-/* ============================= */
+    border-radius: 50%;
 
-.details-card {
+    background: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.10),
+        0 0 12px rgba(99, 102, 241, 0.45);
+
+    animation: pulseDot 2s infinite;
+}
+
+.workorder-header h1 {
+    margin: 0;
+
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.08;
+    font-weight: 850;
+    letter-spacing: -1.5px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #111827,
+            #4f46e5 45%,
+            #0284c7
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.workorder-header p {
+    margin: 12px 0 0;
 
     max-width: 700px;
 
-    background: #161b22;
+    color: #64748b;
 
-    border: 1px solid #30363d;
-
-    border-radius: 16px;
-
-    padding: 35px;
-
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 
+/* =========================================================
+   FORM CARD
+   ========================================================= */
 
+.workorder-form-card {
+    position: relative;
+    z-index: 2;
 
-/* ============================= */
-/* FORM */
-/* ============================= */
+    max-width: 1100px;
+    margin: 0 auto;
 
+    padding: 34px;
 
-.details-card form{
+    border-radius: 24px;
 
-    display:flex;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.96),
+            rgba(248, 250, 252, 0.92)
+        );
 
-    flex-direction:column;
-
-     gap: 20px;
-}
-
-
-
-
-.form-group{
-
-    display:flex;
-
-    flex-direction:column;
-
-    margin-bottom:20px;
-
-}
-
-
-
-
-.form-group label{
-
-    color:#c9d1d9;
-
-    font-size:14px;
-
-    font-weight:600;
-
-    margin-bottom:8px;
-
-}
-
-
-
-
-/* ============================= */
-/* INPUT */
-/* ============================= */
-
-
-.form-group input,
-.form-group textarea,
-.form-group select{
-
-
-    height:45px;
-
-    padding:0 14px;
-
-
-    background:#0d1117;
-
-
-    border:1px solid #30363d;
-
-
-    border-radius:8px;
-
-
-    color:#f0f6fc;
-
-
-    font-size:15px;
-
-
-}
-
-
-
-
-.form-group textarea{
-
-
-    height:140px;
-
-    padding:12px 14px;
-
-    resize:vertical;
-
-}
-
-
-
-
-.form-group input::placeholder,
-.form-group textarea::placeholder{
-
-
-    color:#8b949e;
-
-}
-
-
-
-
-.form-group select option{
-
-
-    background:#161b22;
-
-    color:#f0f6fc;
-
-}
-
-
-
-
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus{
-
-
-    outline:none;
-
-    border-color:#58a6ff;
+    border: 1px solid rgba(255, 255, 255, 0.9);
 
     box-shadow:
-    0 0 0 3px rgba(88,166,255,.15);
+        0 25px 70px rgba(15, 23, 42, 0.10),
+        0 8px 25px rgba(99, 102, 241, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
 
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    animation: cardRise 0.8s ease;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.workorder-form-card:hover {
+    box-shadow:
+        0 30px 80px rgba(15, 23, 42, 0.13),
+        0 10px 30px rgba(99, 102, 241, 0.08);
 }
 
 
+/* =========================================================
+   FORM LAYOUT
+   ========================================================= */
 
-/* ============================= */
-/* BUTTON */
-/* ============================= */
+.workorder-form-card form {
+    display: grid;
 
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
 
-.submit-workorder-btn{
-
-
-    width:100%;
-
-
-    height:45px;
-
-
-    margin-top:10px;
-
-
-    background:#238636;
-
-
-    border:none;
-
-
-    border-radius:8px;
-
-
-    color:white;
-
-
-    font-size:16px;
-
-
-    font-weight:600;
-
-
-    cursor:pointer;
-
-
-    transition:.3s;
-
-
+    gap: 22px 24px;
 }
 
 
+/* Nested field grid if JSX contains workorder-form-grid */
 
+.workorder-form-grid {
+    grid-column: 1 / -1;
 
-.submit-workorder-btn:hover{
+    display: grid;
 
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
 
-    background:#2ea043;
-
-
-    transform:translateY(-2px);
-
-
+    gap: 22px 24px;
 }
 
 
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
 
-/* ============================= */
-/* RESPONSIVE */
-/* ============================= */
+.workorder-section-title {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 4px 0 2px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid #e8edf5;
+
+    color: #172033;
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.workorder-section-icon {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #e0f2fe
+        );
+
+    border: 1px solid #dbe4ff;
+
+    color: #4f46e5;
+
+    font-size: 17px;
+
+    box-shadow:
+        0 5px 15px rgba(79, 70, 229, 0.10);
+}
 
 
-@media(max-width:900px){
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.workorder-form-group {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+}
+
+.workorder-form-group.full-width {
+    grid-column: 1 / -1;
+}
 
 
-    .create-workorder-page{
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.workorder-form-group label {
+    margin-bottom: 8px;
+
+    color: #334155;
+
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 0.1px;
+}
+
+.workorder-form-group label::after {
+    content: "";
+}
 
 
-        margin-left:80px;
+/* =========================================================
+   INPUT / SELECT / TEXTAREA
+   ========================================================= */
 
-        width:calc(100% - 80px);
+.workorder-form-group input,
+.workorder-form-group select,
+.workorder-form-group textarea {
+    width: 100%;
+
+    border: 1px solid #d9e1ec;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #f9fbfd
+        );
+
+    color: #172033;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease,
+        background 0.25s ease;
+}
 
 
+/* Inputs */
+
+.workorder-form-group input,
+.workorder-form-group select {
+    height: 48px;
+
+    padding: 0 14px;
+}
+
+
+/* Textarea */
+
+.workorder-form-group textarea {
+    min-height: 125px;
+
+    padding: 14px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   INPUT HOVER
+   ========================================================= */
+
+.workorder-form-group input:hover,
+.workorder-form-group select:hover,
+.workorder-form-group textarea:hover {
+    border-color: #b8c4d6;
+
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   INPUT FOCUS
+   ========================================================= */
+
+.workorder-form-group input:focus,
+.workorder-form-group select:focus,
+.workorder-form-group textarea:focus {
+    border-color: #6366f1;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.10),
+        0 8px 20px rgba(99, 102, 241, 0.06);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+   ========================================================= */
+
+.workorder-form-group input::placeholder,
+.workorder-form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.workorder-form-group select {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   READONLY FIELDS - PARTS / LABOUR
+   ========================================================= */
+
+.workorder-form-group input[readonly] {
+    background:
+        linear-gradient(
+            135deg,
+            #f1f5f9,
+            #eef2ff
+        );
+
+    color: #475569;
+
+    border-style: dashed;
+
+    cursor: not-allowed;
+}
+
+.workorder-form-group input[readonly]:focus {
+    transform: none;
+
+    box-shadow:
+        0 0 0 3px rgba(148, 163, 184, 0.08);
+}
+
+
+/* =========================================================
+   DATE INPUT
+   ========================================================= */
+
+.workorder-form-group input[type="date"] {
+    color-scheme: light;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.workorder-form-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 14px;
+
+    margin-top: 10px;
+    padding-top: 24px;
+
+    border-top: 1px solid #e8edf5;
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+   ========================================================= */
+
+.workorder-cancel-button {
+    min-width: 120px;
+    height: 46px;
+
+    padding: 0 20px;
+
+    border: 1px solid #d7dee9;
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    color: #475569;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        all 0.25s ease;
+}
+
+.workorder-cancel-button:hover {
+    border-color: #c5cfdd;
+
+    background: #f8fafc;
+
+    color: #1e293b;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.07);
+}
+
+.workorder-cancel-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
+
+.workorder-submit-button {
+    min-width: 175px;
+    height: 46px;
+
+    padding: 0 23px;
+
+    border: 0;
+    border-radius: 11px;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            110deg,
+            #4f46e5,
+            #6366f1 45%,
+            #0284c7
+        );
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+
+    letter-spacing: 0.1px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 24px rgba(79, 70, 229, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+
+/* Shine */
+
+.workorder-submit-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 80%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.30),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.6s ease;
+}
+
+.workorder-submit-button:hover::before {
+    left: 140%;
+}
+
+.workorder-submit-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 30px rgba(79, 70, 229, 0.32);
+
+    filter: brightness(1.04);
+}
+
+.workorder-submit-button:active {
+    transform: translateY(-1px);
+}
+
+.workorder-submit-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   VALIDATION / ERROR STATES
+   ========================================================= */
+
+.workorder-form-group input:invalid:not(:placeholder-shown),
+.workorder-form-group select:invalid {
+    border-color: #fca5a5;
+}
+
+.workorder-form-group input:invalid:not(:placeholder-shown):focus,
+.workorder-form-group select:invalid:focus {
+    box-shadow:
+        0 0 0 4px rgba(239, 68, 68, 0.08);
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+.dark-theme .workorder-page {
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(99, 102, 241, 0.13),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(14, 165, 233, 0.10),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #080d18 0%,
+            #0d1424 50%,
+            #080d18 100%
+        );
+
+    color: #e5e7eb;
+}
+
+.dark-theme .workorder-bg-grid {
+    background-image:
+        linear-gradient(
+            rgba(148, 163, 184, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(148, 163, 184, 0.035) 1px,
+            transparent 1px
+        );
+}
+
+.dark-theme .workorder-eyebrow {
+    background: rgba(99, 102, 241, 0.12);
+
+    border-color: rgba(129, 140, 248, 0.20);
+
+    color: #a5b4fc;
+}
+
+.dark-theme .workorder-header h1 {
+    background:
+        linear-gradient(
+            110deg,
+            #f8fafc,
+            #a5b4fc 48%,
+            #67e8f9
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dark-theme .workorder-header p {
+    color: #94a3b8;
+}
+
+.dark-theme .workorder-form-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 24, 39, 0.94),
+            rgba(15, 23, 42, 0.92)
+        );
+
+    border-color: rgba(148, 163, 184, 0.10);
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.35),
+        0 8px 30px rgba(79, 70, 229, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.dark-theme .workorder-section-title {
+    color: #f1f5f9;
+
+    border-color: #253047;
+}
+
+.dark-theme .workorder-section-icon {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(99, 102, 241, 0.16),
+            rgba(14, 165, 233, 0.12)
+        );
+
+    border-color: rgba(129, 140, 248, 0.18);
+
+    color: #a5b4fc;
+}
+
+.dark-theme .workorder-form-group label {
+    color: #cbd5e1;
+}
+
+.dark-theme .workorder-form-group input,
+.dark-theme .workorder-form-group select,
+.dark-theme .workorder-form-group textarea {
+    background:
+        linear-gradient(
+            180deg,
+            #111827,
+            #0f172a
+        );
+
+    border-color: #29364d;
+
+    color: #f1f5f9;
+}
+
+.dark-theme .workorder-form-group input:hover,
+.dark-theme .workorder-form-group select:hover,
+.dark-theme .workorder-form-group textarea:hover {
+    border-color: #42516b;
+}
+
+.dark-theme .workorder-form-group input:focus,
+.dark-theme .workorder-form-group select:focus,
+.dark-theme .workorder-form-group textarea:focus {
+    border-color: #818cf8;
+
+    background: #111827;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.13),
+        0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.dark-theme .workorder-form-group input::placeholder,
+.dark-theme .workorder-form-group textarea::placeholder {
+    color: #64748b;
+}
+
+.dark-theme .workorder-form-group input[readonly] {
+    background:
+        linear-gradient(
+            135deg,
+            #172033,
+            #18213a
+        );
+
+    color: #94a3b8;
+
+    border-color: #334155;
+}
+
+.dark-theme .workorder-form-group input[type="date"] {
+    color-scheme: dark;
+}
+
+.dark-theme .workorder-form-actions {
+    border-color: #253047;
+}
+
+.dark-theme .workorder-cancel-button {
+    background: #111827;
+
+    border-color: #334155;
+
+    color: #cbd5e1;
+}
+
+.dark-theme .workorder-cancel-button:hover {
+    background: #172033;
+
+    border-color: #475569;
+
+    color: #f8fafc;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .workorder-page {
+        padding: 90px 25px 55px;
     }
 
-
+    .workorder-form-card {
+        padding: 28px;
+    }
 }
 
 
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
 
+@media (max-width: 768px) {
 
-@media(max-width:600px){
+    .workorder-page {
+        margin-left: 0;
 
-
-    .create-workorder-page{
-
-
-        margin-left:0;
-
-        width:100%;
-
-        padding:20px;
-
-
+        padding:
+            85px
+            18px
+            40px;
     }
 
-
-
-    .details-card{
-
-
-        padding:20px;
-
-
+    .workorder-header {
+        margin-bottom: 22px;
     }
 
+    .workorder-header h1 {
+        font-size: 32px;
+    }
 
+    .workorder-header p {
+        font-size: 14px;
+    }
+
+    .workorder-form-card {
+        padding: 22px 18px;
+
+        border-radius: 19px;
+    }
+
+    .workorder-form-card form,
+    .workorder-form-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .workorder-form-grid {
+        grid-column: 1;
+    }
+
+    .workorder-section-title,
+    .workorder-form-group.full-width,
+    .workorder-form-actions {
+        grid-column: 1;
+    }
+
+    .workorder-form-actions {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+    }
+
+    .workorder-cancel-button,
+    .workorder-submit-button {
+        width: 100%;
+    }
+
+    .workorder-orb-one {
+        width: 200px;
+        height: 200px;
+    }
+
+    .workorder-orb-two {
+        width: 150px;
+        height: 150px;
+    }
+
+    .workorder-orb-three {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .workorder-page {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .workorder-form-card {
+        padding: 19px 15px;
+    }
+
+    .workorder-header h1 {
+        font-size: 28px;
+    }
+
+    .workorder-eyebrow {
+        font-size: 10px;
+
+        padding: 6px 10px;
+    }
+
+    .workorder-section-title {
+        font-size: 14px;
+    }
+
+    .workorder-section-icon {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes createPageFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes headerSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardRise {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulseDot {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 4px rgba(99, 102, 241, 0.10),
+            0 0 12px rgba(99, 102, 241, 0.40);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 7px rgba(99, 102, 241, 0.05),
+            0 0 18px rgba(99, 102, 241, 0.55);
+    }
+}
+
+@keyframes orbFloatOne {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(-20px, 25px, 0);
+    }
+}
+
+@keyframes orbFloatTwo {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(25px, -20px, 0);
+    }
+}
+
+@keyframes orbFloatThree {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(-15px, -25px, 0);
+    }
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .workorder-layout *,
+    .workorder-layout *::before,
+    .workorder-layout *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

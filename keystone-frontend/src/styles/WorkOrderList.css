@@ -1,431 +1,1309 @@
-/* RESET */
+/* =========================================================
+   KEYSTONE — CREATE WORK ORDER
+   Parts-style UI
+   NO HORIZONTAL SCROLL
+   SCOPED ONLY TO WORKORDERS CREATE PAGE
+   ========================================================= */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+
+/* =========================================================
+   GLOBAL BOX SIZING
+   ========================================================= */
+
+.workorders-create-page,
+.workorders-create-page *,
+.workorders-create-page *::before,
+.workorders-create-page *::after {
+    box-sizing: border-box;
 }
 
 
-/* MAIN PAGE */
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
 
-.workorders-page{
+.workorders-create-page {
+    position: relative;
 
-    margin-left:280px;
+    width: 100%;
+    max-width: 100%;
 
-    margin-top:70px;
+    min-height: 100vh;
 
-    min-height:calc(100vh - 70px);
-
-    width:calc(100% - 280px);
-
-    padding:35px;
-
-    background:#0d1117;
-
-    color:#f0f6fc;
+    overflow-x: hidden;
 
     font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
 
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99, 102, 241, 0.15),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(14, 165, 233, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(168, 85, 247, 0.10),
+            transparent 40%
+        ),
+        #f4f7fb;
+
+    color: #111827;
+
+    animation:
+        workOrdersFadeIn
+        0.7s
+        ease;
 }
 
 
+/* =========================================================
+   BACKGROUND GRID
+   ========================================================= */
 
-/* HEADER */
+.workorders-create-page .workorder-bg-grid {
+    position: fixed;
 
-.header{
+    top: 0;
+    left: 0;
 
-    display:flex;
+    width: 100%;
+    height: 100%;
 
-    justify-content:space-between;
+    max-width: 100vw;
 
-    align-items:center;
+    pointer-events: none;
 
-    margin-bottom:30px;
+    z-index: 0;
 
+    opacity: 0.35;
+
+    background-image:
+        linear-gradient(
+            rgba(148, 163, 184, 0.07) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(148, 163, 184, 0.07) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
 }
 
 
+/* =========================================================
+   FLOATING ORBS
+   ========================================================= */
 
-.header h1{
+.workorders-create-page .workorder-orb {
+    position: fixed;
 
-    font-size:36px;
+    border-radius: 50%;
 
-    font-weight:700;
+    pointer-events: none;
 
-    color:#f0f6fc;
+    z-index: 0;
 
+    filter: blur(5px);
+
+    max-width: 100vw;
+}
+
+.workorders-create-page .workorder-orb-one {
+    width: 280px;
+    height: 280px;
+
+    top: 80px;
+    right: 8%;
+
+    background:
+        rgba(99, 102, 241, 0.08);
+
+    animation:
+        workOrdersOrb
+        7s
+        ease-in-out
+        infinite;
+}
+
+.workorders-create-page .workorder-orb-two {
+    width: 220px;
+    height: 220px;
+
+    bottom: 10%;
+    left: 20%;
+
+    background:
+        rgba(14, 165, 233, 0.07);
+
+    animation:
+        workOrdersOrb
+        9s
+        ease-in-out
+        infinite
+        reverse;
+}
+
+.workorders-create-page .workorder-orb-three {
+    width: 180px;
+    height: 180px;
+
+    top: 45%;
+    right: 35%;
+
+    background:
+        rgba(168, 85, 247, 0.06);
+
+    animation:
+        workOrdersOrb
+        11s
+        ease-in-out
+        infinite;
 }
 
 
+/* =========================================================
+   PAGE
+   ========================================================= */
 
-/* CREATE BUTTON */
+.workorders-create-page .workorder-page {
+    position: relative;
 
-.create-btn{
+    z-index: 2;
 
-    background:#238636;
+    margin-left: 260px;
 
-    color:white;
+    width: calc(100% - 260px);
 
-    border:none;
+    max-width: calc(100% - 260px);
 
-    padding:12px 22px;
+    min-height: 100vh;
 
-    border-radius:8px;
+    padding:
+        100px
+        35px
+        50px;
 
-    font-size:15px;
-
-    font-weight:600;
-
-    cursor:pointer;
-
+    overflow-x: hidden;
 }
 
 
+/* =========================================================
+   HEADER
+   ========================================================= */
 
-.create-btn:hover{
+.workorders-create-page .workorder-header {
+    position: relative;
 
-    background:#2ea043;
+    z-index: 2;
 
+    width: 100%;
+    max-width: 100%;
+
+    margin-bottom: 30px;
+
+    animation:
+        workOrdersSlideDown
+        0.7s
+        ease;
 }
 
 
+/* =========================================================
+   EYEBROW
+   ========================================================= */
 
-/* FILTER */
+.workorders-create-page .workorder-eyebrow {
+    display: inline-flex;
 
-.filters{
+    align-items: center;
 
-    display:flex;
+    max-width: 100%;
 
-    gap:15px;
+    margin-bottom: 10px;
 
-    margin-bottom:30px;
+    padding:
+        6px
+        12px;
 
-    background:#161b22;
+    border-radius: 999px;
 
-    border:1px solid #30363d;
+    color: #6366f1;
 
-    padding:20px;
+    background:
+        rgba(99, 102, 241, 0.08);
 
-    border-radius:12px;
+    border:
+        1px solid
+        rgba(99, 102, 241, 0.18);
 
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(99, 102, 241, 0.025),
+
+        0 8px 25px
+        rgba(99, 102, 241, 0.08);
 }
 
 
+/* =========================================================
+   TITLE
+   ========================================================= */
 
-.filters input,
-.filters select{
+.workorders-create-page .workorder-header h1 {
+    margin: 0;
 
+    max-width: 100%;
 
-    background:#0d1117;
+    font-size: 38px;
 
-    color:#f0f6fc;
+    line-height: 1.1;
 
-    border:1px solid #30363d;
+    font-weight: 800;
 
-    padding:12px 15px;
+    letter-spacing: -1.2px;
 
-    border-radius:8px;
+    overflow-wrap: anywhere;
 
-    font-size:14px;
+    background:
+        linear-gradient(
+            120deg,
+            #111827,
+            #4f46e5,
+            #7c3aed
+        );
 
-    outline:none;
+    -webkit-background-clip: text;
+    background-clip: text;
 
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.workorders-create-page .workorder-header p {
+    margin:
+        10px
+        0
+        0;
+
+    max-width: 100%;
+
+    color: #64748b;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
 }
 
 
+/* =========================================================
+   FORM CARD
+   ========================================================= */
 
-.filters input{
+.workorders-create-page .workorder-form-card {
+    position: relative;
 
-    flex:1;
+    z-index: 2;
 
+    width: 100%;
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin-bottom: 30px;
+
+    padding: 30px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.97),
+            rgba(248, 250, 252, 0.94)
+        );
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.90);
+
+    box-shadow:
+        0 25px 60px
+        rgba(15, 23, 42, 0.10),
+
+        0 10px 25px
+        rgba(99, 102, 241, 0.06);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.workorders-create-page .workorder-form-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    border-radius:
+        22px
+        22px
+        0
+        0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #6366f1,
+            #8b5cf6,
+            transparent
+        );
+}
+
+.workorders-create-page .workorder-form-card:hover {
+    transform:
+        translateY(-3px);
+
+    border-color:
+        rgba(99, 102, 241, 0.20);
+
+    box-shadow:
+        0 35px 75px
+        rgba(15, 23, 42, 0.13),
+
+        0 15px 35px
+        rgba(99, 102, 241, 0.09);
 }
 
 
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
 
-.filters input:focus,
-.filters select:focus{
+.workorders-create-page .workorder-section-title {
+    display: flex;
 
-    border-color:#58a6ff;
+    align-items: center;
 
+    gap: 12px;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin:
+        0
+        0
+        25px;
+
+    color: #172033;
+
+    font-size: 22px;
+
+    font-weight: 750;
+}
+
+.workorders-create-page .workorder-section-icon {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6366f1,
+            #7c3aed
+        );
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    box-shadow:
+        0 8px 18px
+        rgba(99, 102, 241, 0.25);
 }
 
 
+/* =========================================================
+   FORM GRID
+   ========================================================= */
 
-/* TABLE */
+.workorders-create-page .workorder-form-grid {
+    display: grid;
 
-table{
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
 
-    width:100%;
+    gap: 22px;
 
-    border-collapse:collapse;
+    width: 100%;
+    max-width: 100%;
 
-    background:#161b22;
+    min-width: 0;
 
-    border:1px solid #30363d;
-
-    border-radius:12px;
-
-    overflow:hidden;
-
+    margin-bottom: 20px;
 }
 
 
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
 
-thead{
+.workorders-create-page .workorder-form-group {
+    position: relative;
 
-    background:#21262d;
+    width: 100%;
+    max-width: 100%;
 
+    min-width: 0;
+}
+
+.workorders-create-page .workorder-form-group.full-width {
+    grid-column: 1 / -1;
 }
 
 
+/* =========================================================
+   LABEL
+   ========================================================= */
 
-thead th{
+.workorders-create-page .workorder-form-group label {
+    display: block;
 
-    padding:16px;
+    width: 100%;
 
-    text-align:left;
+    margin-bottom: 8px;
 
-    color:#c9d1d9;
+    color: #374151;
 
-    font-size:14px;
+    font-size: 13px;
 
+    font-weight: 700;
 }
 
 
+/* =========================================================
+   INPUTS
+   ========================================================= */
 
-tbody td{
+.workorders-create-page .workorder-form-group input,
+.workorders-create-page .workorder-form-group select,
+.workorders-create-page .workorder-form-group textarea {
+    display: block;
 
-    padding:16px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 
-    border-top:1px solid #30363d;
+    box-sizing: border-box;
 
-    color:#8b949e;
+    border:
+        1px solid
+        #dbe2ea;
 
+    border-radius: 12px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 15px;
+
+    box-shadow:
+        inset 0 2px 5px
+        rgba(15, 23, 42, 0.025),
+
+        0 3px 10px
+        rgba(15, 23, 42, 0.03);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease,
+        background 0.25s ease;
 }
 
 
+/* =========================================================
+   INPUT / SELECT
+   ========================================================= */
 
-tbody tr:hover{
+.workorders-create-page .workorder-form-group input,
+.workorders-create-page .workorder-form-group select {
+    height: 48px;
 
-    background:#1c2128;
-
+    padding:
+        0
+        15px;
 }
 
 
+/* =========================================================
+   TEXTAREA
+   ========================================================= */
 
-tbody td:first-child{
+.workorders-create-page .workorder-form-group textarea {
+    min-height: 120px;
 
-    color:#f0f6fc;
+    padding:
+        13px
+        15px;
 
-    font-weight:600;
+    resize: vertical;
 
+    line-height: 1.5;
 }
 
 
+/* =========================================================
+   PLACEHOLDER
+   ========================================================= */
 
-/* ACTION BUTTONS */
-
-td button{
-
-    margin-right:8px;
-
-    padding:8px 14px;
-
-    border-radius:8px;
-
-    border:1px solid #30363d;
-
-    cursor:pointer;
-
-    font-weight:600;
-
+.workorders-create-page .workorder-form-group input::placeholder,
+.workorders-create-page .workorder-form-group textarea::placeholder {
+    color: #9ca3af;
 }
 
 
+/* =========================================================
+   HOVER
+   ========================================================= */
 
-/* VIEW */
+.workorders-create-page .workorder-form-group input:hover,
+.workorders-create-page .workorder-form-group select:hover,
+.workorders-create-page .workorder-form-group textarea:hover {
+    border-color:
+        #a5b4fc;
 
-td button:nth-child(1){
+    background:
+        #ffffff;
 
-    background:#21262d;
-
-    color:#58a6ff;
-
+    transform:
+        translateY(-1px);
 }
 
 
+/* =========================================================
+   FOCUS
+   ========================================================= */
 
-td button:nth-child(1):hover{
+.workorders-create-page .workorder-form-group input:focus,
+.workorders-create-page .workorder-form-group select:focus,
+.workorders-create-page .workorder-form-group textarea:focus {
+    border-color:
+        #6366f1;
 
-    background:#30363d;
+    background:
+        #ffffff;
 
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(99, 102, 241, 0.10),
+
+        0 10px 25px
+        rgba(99, 102, 241, 0.10);
+}
+
+.workorders-create-page .workorder-form-group:focus-within label {
+    color: #4f46e5;
+}
+
+.workorders-create-page .workorder-form-group select {
+    cursor: pointer;
 }
 
 
+/* =========================================================
+   READ ONLY
+   ========================================================= */
 
-/* EDIT */
+.workorders-create-page .workorder-form-group input[readonly] {
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #f1f5f9
+        );
 
-td button:nth-child(2){
+    color: #475569;
 
-    background:#9e6a03;
+    cursor: default;
+}
 
-    color:white;
+.workorders-create-page .workorder-form-group input[readonly]:hover {
+    transform: none;
 
-    border:none;
-
+    border-color:
+        #dbe2ea;
 }
 
 
+/* =========================================================
+   BUTTON AREA
+   ========================================================= */
 
-td button:nth-child(2):hover{
+.workorders-create-page .workorder-form-actions {
+    display: flex;
 
-    background:#bb8009;
+    align-items: center;
 
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 8px;
+
+    padding-top: 5px;
 }
 
 
+/* =========================================================
+   CANCEL
+   ========================================================= */
 
-/* DELETE */
+.workorders-create-page .workorder-cancel-button {
+    min-height: 45px;
 
-td button:nth-child(3){
+    max-width: 100%;
 
-    background:#da3633;
+    padding:
+        0
+        20px;
 
-    color:white;
+    border:
+        1px solid
+        #d1d5db;
 
-    border:none;
+    border-radius: 11px;
 
+    background: #ffffff;
+
+    color: #374151;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px
+        rgba(15, 23, 42, 0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.workorders-create-page .workorder-cancel-button:hover {
+    background: #f8fafc;
+
+    transform:
+        translateY(-2px);
+
+    border-color:
+        #c7d2fe;
+
+    box-shadow:
+        0 8px 18px
+        rgba(15, 23, 42, 0.10);
 }
 
 
+/* =========================================================
+   SUBMIT
+   ========================================================= */
 
-td button:nth-child(3):hover{
+.workorders-create-page .workorder-submit-button {
+    position: relative;
 
-    background:#f85149;
+    display: flex;
 
+    align-items: center;
+    justify-content: center;
+
+    min-height: 45px;
+
+    max-width: 100%;
+
+    padding:
+        0
+        22px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6366f1,
+            #4f46e5
+        );
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 7px 0 #3730a3,
+
+        0 13px 25px
+        rgba(79, 70, 229, 0.25);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.workorders-create-page .workorder-submit-button:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 9px 0 #3730a3,
+
+        0 18px 32px
+        rgba(79, 70, 229, 0.28);
+}
+
+.workorders-create-page .workorder-submit-button:active {
+    transform:
+        translateY(4px);
+
+    box-shadow:
+        0 3px 0 #3730a3,
+
+        0 7px 15px
+        rgba(79, 70, 229, 0.20);
 }
 
 
+/* =========================================================
+   DISABLED
+   ========================================================= */
 
-/* PAGINATION */
+.workorders-create-page .workorder-cancel-button:disabled,
+.workorders-create-page .workorder-submit-button:disabled {
+    opacity: 0.5;
 
-.pagination{
+    cursor: not-allowed;
 
-    display:flex;
+    transform: none;
 
-    justify-content:center;
-
-    align-items:center;
-
-    gap:20px;
-
-    margin-top:35px;
-
+    box-shadow: none;
 }
 
 
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
 
-.pagination button{
+.workorders-create-page .workorder-form-card .empty-state {
+    width: 100%;
+    max-width: 100%;
 
-    padding:10px 20px;
+    min-height: 220px;
 
-    background:#21262d;
+    display: flex;
 
-    border:1px solid #30363d;
+    flex-direction: column;
 
-    color:#f0f6fc;
+    align-items: center;
 
-    border-radius:8px;
+    justify-content: center;
 
-    cursor:pointer;
+    padding: 40px;
 
+    text-align: center;
+
+    color: #64748b;
+
+    border:
+        1px dashed
+        #dbe2ea;
+
+    border-radius: 15px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(99, 102, 241, 0.04),
+            transparent 65%
+        );
 }
 
 
+/* =========================================================
+   SPINNER
+   ========================================================= */
 
-.pagination button:hover{
+.workorders-create-page .workorder-form-card .spinner {
+    width: 38px;
+    height: 38px;
 
-    background:#30363d;
+    margin-bottom: 15px;
 
+    border:
+        3px solid
+        #e2e8f0;
+
+    border-top-color:
+        #6366f1;
+
+    border-radius: 50%;
+
+    animation:
+        workOrdersSpinner
+        0.8s
+        linear
+        infinite;
 }
 
 
+/* =========================================================
+   DARK MODE
+   ========================================================= */
 
-.pagination button:disabled{
+.dark-theme .workorders-create-page {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99, 102, 241, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(14, 165, 233, 0.14),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(168, 85, 247, 0.12),
+            transparent 40%
+        ),
+        #0b1120;
 
-    opacity:.5;
-
-    cursor:not-allowed;
-
+    color: #e5e7eb;
 }
 
 
+/* DARK HEADER */
 
-.pagination span{
+.dark-theme .workorders-create-page .workorder-eyebrow {
+    color: #a5b4fc;
 
-    color:#8b949e;
+    background:
+        rgba(99, 102, 241, 0.14);
 
+    border-color:
+        rgba(129, 140, 248, 0.25);
+}
+
+.dark-theme .workorders-create-page .workorder-header h1 {
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #a5b4fc,
+            #c4b5fd
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.dark-theme .workorders-create-page .workorder-header p {
+    color: #94a3b8;
 }
 
 
+/* DARK CARD */
 
-/* RESPONSIVE */
+.dark-theme .workorders-create-page .workorder-form-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.96),
+            rgba(15, 23, 42, 0.97)
+        );
+
+    border-color:
+        rgba(148, 163, 184, 0.12);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0, 0, 0, 0.35),
+
+        0 10px 25px
+        rgba(99, 102, 241, 0.08);
+}
 
 
-@media(max-width:900px){
+/* DARK SECTION */
 
-    .workorders-page{
+.dark-theme .workorders-create-page .workorder-section-title {
+    color: #f8fafc;
+}
 
-        margin-left:80px;
 
-        width:calc(100% - 80px);
+/* DARK LABEL */
 
+.dark-theme .workorders-create-page .workorder-form-group label {
+    color: #cbd5e1;
+}
+
+.dark-theme .workorders-create-page .workorder-form-group:focus-within label {
+    color: #a5b4fc;
+}
+
+
+/* DARK INPUT */
+
+.dark-theme .workorders-create-page .workorder-form-group input,
+.dark-theme .workorders-create-page .workorder-form-group select,
+.dark-theme .workorders-create-page .workorder-form-group textarea {
+    background: #111827;
+
+    border-color:
+        #334155;
+
+    color: #f8fafc;
+}
+
+.dark-theme .workorders-create-page .workorder-form-group input:hover,
+.dark-theme .workorders-create-page .workorder-form-group select:hover,
+.dark-theme .workorders-create-page .workorder-form-group textarea:hover {
+    border-color:
+        #6366f1;
+
+    background:
+        #172033;
+}
+
+.dark-theme .workorders-create-page .workorder-form-group input:focus,
+.dark-theme .workorders-create-page .workorder-form-group select:focus,
+.dark-theme .workorders-create-page .workorder-form-group textarea:focus {
+    border-color:
+        #818cf8;
+
+    background:
+        #111827;
+}
+
+.dark-theme .workorders-create-page .workorder-form-group input[readonly] {
+    background:
+        #172033;
+
+    color:
+        #94a3b8;
+}
+
+
+/* DARK CANCEL */
+
+.dark-theme .workorders-create-page .workorder-cancel-button {
+    background:
+        #1e293b;
+
+    border-color:
+        #475569;
+
+    color:
+        #cbd5e1;
+}
+
+.dark-theme .workorders-create-page .workorder-cancel-button:hover {
+    background:
+        #334155;
+
+    color:
+        #ffffff;
+
+    border-color:
+        #6366f1;
+}
+
+
+/* =========================================================
+   RESPONSIVE — 1100px
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .workorders-create-page .workorder-page {
+        margin-left: 230px;
+
+        width:
+            calc(100% - 230px);
+
+        max-width:
+            calc(100% - 230px);
+
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — 900px
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .workorders-create-page .workorder-page {
+        margin-left: 80px;
+
+        width:
+            calc(100% - 80px);
+
+        max-width:
+            calc(100% - 80px);
+
+        padding:
+            95px
+            24px
+            45px;
     }
 
+    .workorders-create-page .workorder-form-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
 
-    .header{
-
-        flex-direction:column;
-
-        align-items:flex-start;
-
-        gap:20px;
-
+        gap: 16px;
     }
 
-
-    .filters{
-
-        flex-direction:column;
-
+    .workorders-create-page .workorder-form-group.full-width {
+        grid-column: auto;
     }
-
-
-    table{
-
-        display:block;
-
-        overflow-x:auto;
-
-    }
-
 }
 
 
+/* =========================================================
+   RESPONSIVE — 600px
+   ========================================================= */
 
-@media(max-width:600px){
+@media (max-width: 600px) {
 
-    .workorders-page{
+    .workorders-create-page .workorder-page {
+        margin-left: 0;
 
-        margin-left:0;
+        width: 100%;
+        max-width: 100%;
 
-        width:100%;
-
+        padding:
+            85px
+            18px
+            30px;
     }
 
+    .workorders-create-page .workorder-header h1 {
+        font-size: 30px;
+    }
+
+    .workorders-create-page .workorder-form-card {
+        padding: 20px;
+
+        border-radius: 18px;
+    }
+
+    .workorders-create-page .workorder-form-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        width: 100%;
+    }
+
+    .workorders-create-page .workorder-form-actions button {
+        width: 100%;
+
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — 480px
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .workorders-create-page .workorder-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .workorders-create-page .workorder-header h1 {
+        font-size: 27px;
+    }
+
+    .workorders-create-page .workorder-form-card {
+        padding: 16px;
+
+        border-radius: 16px;
+    }
+
+    .workorders-create-page .workorder-section-title {
+        font-size: 18px;
+    }
+
+    .workorders-create-page .workorder-form-group input,
+    .workorders-create-page .workorder-form-group select {
+        height: 45px;
+
+        font-size: 13px;
+    }
+
+    .workorders-create-page .workorder-form-group textarea {
+        min-height: 110px;
+
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .workorders-create-page,
+    .workorders-create-page .workorder-header,
+    .workorders-create-page .workorder-form-card,
+    .workorders-create-page .workorder-orb {
+        animation: none !important;
+
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes workOrdersFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes workOrdersSlideDown {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes workOrdersOrb {
+
+    0%,
+    100% {
+        transform:
+            translate3d(0, 0, 0)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate3d(25px, -30px, 0)
+            scale(1.08);
+    }
+}
+
+
+@keyframes workOrdersSpinner {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
 }

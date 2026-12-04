@@ -10,7 +10,7 @@ port: 5173,
 
 proxy: {
   "/api": {
-    target: "http://localhost:8082",
+    target: "http://localhost:18082",
     changeOrigin: true,
     secure: false,
   },

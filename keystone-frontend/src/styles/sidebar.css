@@ -1,6 +1,15 @@
-/* ========================= */
-/* SIDEBAR */
-/* ========================= */
+/* =========================================================
+   SIDEBAR - 3D KEYSTONE STYLE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
 
 .sidebar {
 
@@ -14,22 +23,166 @@
 
     height: calc(100vh - 70px);
 
-    background: #0d1117;
+    z-index: 5000;
 
-    border-right: 1px solid #30363d;
+    padding: 20px 16px;
 
-    padding: 20px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0c121c,
+            #070b12 55%,
+            #050810
+        );
+
+    border-right:
+        1px solid
+        rgba(88, 166, 255, 0.16);
+
+    box-shadow:
+        15px 0 50px
+        rgba(0, 0, 0, 0.45),
+
+        inset -1px 0
+        rgba(88, 166, 255, 0.04);
+
+    perspective: 1200px;
+
+    transform-style: preserve-3d;
+}
+
+
+/* =========================================================
+   BACKGROUND GLOW
+   ========================================================= */
+
+.sidebar-bg-glow {
+
+    position: absolute;
+
+    width: 240px;
+
+    height: 240px;
+
+    top: 40px;
+
+    left: -120px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(31, 111, 235, 0.45),
+            transparent 70%
+        );
+
+    filter: blur(35px);
+
+    pointer-events: none;
+
+    animation:
+        sidebarFloat 7s ease-in-out infinite;
+
+}
+
+
+@keyframes sidebarFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translate3d(
+                0,
+                0,
+                0
+            );
+
+    }
+
+    50% {
+
+        transform:
+            translate3d(
+                80px,
+                180px,
+                0
+            );
+
+    }
+
+}
+
+
+/* =========================================================
+   BACKGROUND GRID
+   ========================================================= */
+
+.sidebar-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0.08;
+
+    pointer-events: none;
+
+    background-image:
+
+        linear-gradient(
+            rgba(88, 166, 255, 0.2)
+            1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(88, 166, 255, 0.2)
+            1px,
+            transparent 1px
+        );
+
+    background-size:
+        35px 35px;
+
+    transform:
+        perspective(500px)
+        rotateX(55deg)
+        translateY(120px);
+
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.sidebar-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    height: 100%;
 
     display: flex;
 
     flex-direction: column;
 
     justify-content: space-between;
+
+    transform-style: preserve-3d;
+
 }
 
-/* ========================= */
-/* MENU */
-/* ========================= */
+
+/* =========================================================
+   MENU
+   ========================================================= */
 
 .sidebar-menu {
 
@@ -37,74 +190,367 @@
 
     flex-direction: column;
 
-    gap: 10px;
+    gap: 8px;
+
 }
 
+
+/* =========================================================
+   MENU ITEM
+   ========================================================= */
+
 .menu-item {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 48px;
 
     display: flex;
 
     align-items: center;
 
-    gap: 15px;
+    gap: 14px;
 
-    padding: 14px 16px;
+    padding: 12px 15px;
 
-    border-radius: 10px;
+    border:
+        1px solid
+        transparent;
 
-    color: #c9d1d9;
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(22, 27, 34, 0.72),
+            rgba(8, 13, 21, 0.65)
+        );
+
+    color: #8b949e;
+
+    font-size: 14px;
+
+    font-weight: 600;
 
     cursor: pointer;
 
-    transition: 0.3s;
+    text-align: left;
 
-    font-size: 15px;
+    outline: none;
 
-    font-weight: 500;
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        border 0.35s ease,
+        color 0.35s ease,
+        box-shadow 0.35s ease;
+
 }
 
-.menu-item svg {
+
+/* =========================================================
+   3D MENU SIDE
+   ========================================================= */
+
+.menu-item::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -1px;
+
+    top: 7px;
+
+    bottom: 7px;
+
+    width: 1px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(88, 166, 255, 0.35),
+            transparent
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease;
+
+}
+
+
+/* =========================================================
+   ICON
+   ========================================================= */
+
+.menu-icon {
+
+    width: 22px;
+
+    min-width: 22px;
+
+    height: 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #6e7681;
 
     font-size: 18px;
+
+    transform:
+        translateZ(20px);
+
+    transition:
+        color 0.35s ease,
+        transform 0.35s ease;
+
 }
+
+
+/* =========================================================
+   TEXT
+   ========================================================= */
+
+.menu-text {
+
+    position: relative;
+
+    transform:
+        translateZ(12px);
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   HOVER
+   ========================================================= */
 
 .menu-item:hover {
 
-    background: #161b22;
+    color: #ffffff;
 
-    color: #58a6ff;
+    border-color:
+        rgba(88, 166, 255, 0.25);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(31, 111, 235, 0.18),
+            rgba(22, 27, 34, 0.82)
+        );
+
+    transform:
+        translateX(8px)
+        translateZ(15px)
+        rotateY(-2deg);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.35),
+
+        0 0 20px
+        rgba(31, 111, 235, 0.08);
+
 }
 
-/* ========================= */
-/* ACTIVE */
-/* ========================= */
 
-.active {
+.menu-item:hover::after {
 
-    background: #161b22;
+    opacity: 1;
+
+}
+
+
+.menu-item:hover .menu-icon {
 
     color: #58a6ff;
 
-    border: 1px solid #30363d;
+    transform:
+        translateZ(35px)
+        scale(1.18)
+        rotateY(360deg);
+
 }
 
-/* ========================= */
-/* LOGOUT */
-/* ========================= */
 
-.logout-btn {
+/* =========================================================
+   ACTIVE
+   ========================================================= */
 
-    width: 100%;
+.menu-item.active {
 
-    height: 48px;
+    color: #ffffff;
 
-    border: none;
+    border-color:
+        rgba(88, 166, 255, 0.30);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(88, 166, 255, 0.20),
+            rgba(31, 111, 235, 0.07)
+        );
+
+    box-shadow:
+
+        0 12px 35px
+        rgba(31, 111, 235, 0.15),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.06);
+
+    transform:
+        translateX(5px)
+        translateZ(10px);
+
+}
+
+
+/* =========================================================
+   ACTIVE LEFT BAR
+   ========================================================= */
+
+.menu-item.active::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -1px;
+
+    top: 8px;
+
+    bottom: 8px;
+
+    width: 4px;
 
     border-radius: 10px;
 
-    background: #da3633;
+    background:
+        linear-gradient(
+            180deg,
+            #58a6ff,
+            #2ea043
+        );
 
-    color: white;
+    box-shadow:
+        0 0 12px
+        rgba(88, 166, 255, 0.9);
+
+    animation:
+        activePulse 2s ease-in-out infinite;
+
+}
+
+
+@keyframes activePulse {
+
+    0%,
+    100% {
+
+        opacity: 0.6;
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================================================
+   ACTIVE ICON
+   ========================================================= */
+
+.menu-item.active .menu-icon {
+
+    color: #58a6ff;
+
+    transform:
+        translateZ(35px)
+        scale(1.12);
+
+}
+
+
+/* =========================================================
+   ACTIVE DOT
+   ========================================================= */
+
+.active-dot {
+
+    position: absolute;
+
+    right: 12px;
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #58a6ff;
+
+    box-shadow:
+        0 0 10px
+        #58a6ff;
+
+    animation:
+        dotPulse 1.8s ease-in-out infinite;
+
+}
+
+
+@keyframes dotPulse {
+
+    0%,
+    100% {
+
+        transform:
+            scale(0.8);
+
+        opacity: 0.6;
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.2);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.logout-btn {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 50px;
 
     display: flex;
 
@@ -114,47 +560,254 @@
 
     gap: 10px;
 
+    border-radius: 13px;
+
+    border:
+        1px solid
+        rgba(248, 81, 73, 0.25);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(218, 54, 51, 0.20),
+            rgba(22, 27, 34, 0.80)
+        );
+
+    color: #ff7b72;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
     cursor: pointer;
 
-    font-size: 15px;
+    transform-style: preserve-3d;
 
-    font-weight: 600;
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
 
-    transition: 0.3s;
 }
+
+
+.logout-icon {
+
+    display: flex;
+
+    transform:
+        translateZ(20px);
+
+}
+
+
+.logout-text {
+
+    transform:
+        translateZ(15px);
+
+}
+
 
 .logout-btn:hover {
 
-    background: #f85149;
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #da3633,
+            #8b1e1e
+        );
+
+    transform:
+        translateY(-5px)
+        translateZ(15px)
+        rotateX(3deg);
+
+    box-shadow:
+        0 18px 40px
+        rgba(218, 54, 51, 0.30);
+
 }
 
-/* ========================= */
-/* RESPONSIVE */
-/* ========================= */
+
+.logout-btn:hover .logout-icon {
+
+    transform:
+        translateZ(30px)
+        rotateY(360deg);
+
+}
+
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.menu-item:focus-visible,
+.logout-btn:focus-visible {
+
+    outline:
+        2px solid
+        #58a6ff;
+
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+
+        width: 230px;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL TABLET
+   ========================================================= */
 
 @media (max-width: 900px) {
 
     .sidebar {
 
         width: 80px;
-    }
 
-    .menu-item span,
-    .logout-btn span {
+        padding:
+            20px 10px;
 
-        display: none;
     }
 
     .menu-item {
 
         justify-content: center;
+
+        padding:
+            12px 8px;
+
+        gap: 0;
+
     }
+
+    .menu-text {
+
+        display: none;
+
+    }
+
+    .active-dot {
+
+        right: 5px;
+
+    }
+
+    .logout-text {
+
+        display: none;
+
+    }
+
 }
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
 
 @media (max-width: 600px) {
 
     .sidebar {
 
         display: none;
+
     }
+
 }
+
+
+/* =========================================================
+   REDUCE MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar-bg-glow,
+    .menu-item,
+    .menu-icon,
+    .logout-btn,
+    .active-dot,
+    .menu-item.active::before {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+/* =========================================================
+   SIDEBAR - DARK MODE
+   ========================================================= */
+
+.dark-theme .sidebar {
+  background:
+    linear-gradient(
+      180deg,
+      #0f172a,
+      #111827
+    );
+
+  border-right:
+    1px solid rgba(148,163,184,0.10);
+
+  box-shadow:
+    10px 0 35px rgba(0,0,0,0.28);
+}
+
+
+.dark-theme .sidebar a {
+  color: #94a3b8;
+}
+
+
+.dark-theme .sidebar a:hover {
+  color: #f8fafc;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(99,102,241,0.20),
+      rgba(79,70,229,0.12)
+    );
+
+  box-shadow:
+    inset 3px 0 #6366f1,
+    0 8px 20px rgba(99,102,241,0.10);
+}
+
+
+.dark-theme .sidebar a.active {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(99,102,241,0.30),
+      rgba(79,70,229,0.16)
+    );
+
+  box-shadow:
+    inset 3px 0 #818cf8,
+    0 10px 25px rgba(99,102,241,0.15);
+}
+
