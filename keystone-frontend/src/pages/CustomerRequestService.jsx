@@ -4,8 +4,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
-
-import "../styles/WorkOrders.css";
+import "../styles/workOrders.css";
 import "../styles/CustomerRequestService.css";
 
 function CustomerRequestService() {
