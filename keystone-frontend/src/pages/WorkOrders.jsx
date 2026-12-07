@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
+import { backendUrl } from "../config/backendUrl";
 import "../styles/CreateWorkOrder.css";
 import "../styles/WorkOrderDetails.css";
 
