@@ -1,196 +1,267 @@
-import { useEffect, useState } from "react";
-
+﻿import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
-
 import {
   getParts,
   createPart,
   updatePart,
   deletePart,
 } from "../services/partService";
-
 import "../styles/Parts.css";
 
-function Part() {
+const PAGE_SIZE = 5;
+
+const Part = () => {
   const [parts, setParts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
-const [currentPage, setCurrentPage] = useState(0);
-const pageSize = 5;
-const totalPages = Math.max(1, Math.ceil(parts.length / pageSize));
-
-const visibleParts = parts.slice(
-  currentPage * pageSize,
-  (currentPage + 1) * pageSize
-);
-
+  const [editingId, setEditingId] = useState(null);
 
   const [name, setName] = useState("");
   const [partNumber, setPartNumber] = useState("");
   const [description, setDescription] = useState("");
   const [quantity, setQuantity] = useState("");
+  const [unitCost, setUnitCost] = useState("");
 
-  const [editingId, setEditingId] = useState(null);
+  const [currentPage, setCurrentPage] = useState(0);
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  // =====================================================
+  // PAGINATION
+  // =====================================================
 
-  // =========================
+  const totalPages = Math.max(
+    1,
+    Math.ceil(parts.length / PAGE_SIZE)
+  );
+
+  const safePage = Math.min(currentPage, totalPages - 1);
+
+  const startIndex = safePage * PAGE_SIZE;
+
+  const visibleParts = parts.slice(
+    startIndex,
+    startIndex + PAGE_SIZE
+  );
+
+  // =====================================================
   // LOAD PARTS
-  // =========================
+  // =====================================================
 
   const loadParts = async () => {
+    setLoading(true);
+    setError("");
+
     try {
-      setLoading(true);
-      setError("");
-
       const response = await getParts();
-
-    
-
       const data = response?.data ?? response;
 
-      if (Array.isArray(data)) {
-        setParts(data);
-      } else if (Array.isArray(data?.content)) {
-        setParts(data.content);
-      } else {
-        setParts([]);
-      }
-    } catch (err) {
-      console.error("GET PARTS ERROR:", err);
+      // Support array and paginated API responses.
+      const loadedParts = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.content)
+        ? data.content
+        : [];
 
-      setError(
-        err.response?.data?.message ||
-          "Unable to load parts."
+      setParts(loadedParts);
+
+      const updatedTotalPages = Math.max(
+        1,
+        Math.ceil(loadedParts.length / PAGE_SIZE)
       );
 
-      setParts([]);
+      setCurrentPage((previousPage) =>
+        Math.min(previousPage, updatedTotalPages - 1)
+      );
+
+      return loadedParts;
+    } catch (err) {
+      console.error("Failed to load parts:", err);
+
+      setError(
+        err?.response?.data?.message ||
+          "Failed to load parts. Please try again."
+      );
+
+      return null;
     } finally {
       setLoading(false);
     }
   };
 
-  // =========================
-  // INITIAL LOAD
-  // =========================
+useEffect(() => {
+  let isMounted = true;
 
-  useEffect(() => {
-    let mounted = true;
+  const fetchParts = async () => {
+    try {
+      const response = await getParts();
+      const data = response?.data ?? response;
 
-    const load = async () => {
-      if (mounted) {
-        await loadParts();
+      const loadedParts = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.content)
+        ? data.content
+        : [];
+
+      if (!isMounted) return;
+
+      setParts(loadedParts);
+
+      const updatedTotalPages = Math.max(
+        1,
+        Math.ceil(loadedParts.length / PAGE_SIZE)
+      );
+
+      setCurrentPage((previousPage) =>
+        Math.min(previousPage, updatedTotalPages - 1)
+      );
+    } catch (err) {
+      console.error("Failed to load parts:", err);
+
+      if (isMounted) {
+        setError(
+          err?.response?.data?.message ||
+            "Failed to load parts. Please try again."
+        );
       }
-    };
+    } finally {
+      if (isMounted) {
+        setLoading(false);
+      }
+    }
+  };
 
-    load();
+  fetchParts();
 
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  return () => {
+    isMounted = false;
+  };
+}, []);
 
-
-
-  // =========================
+  // =====================================================
   // CLEAR FORM
-  // =========================
+  // =====================================================
 
   const clearForm = () => {
+    setEditingId(null);
     setName("");
     setPartNumber("");
     setDescription("");
     setQuantity("");
-    setEditingId(null);
-    setError("");
+    setUnitCost("");
   };
 
-  // =========================
-  // CREATE / UPDATE
-  // =========================
+  // =====================================================
+  // ADD / UPDATE PART
+  // =====================================================
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
     setError("");
     setSuccess("");
 
     if (!name.trim()) {
-      setError("Part name is required.");
+      setError("Please enter the part name.");
       return;
     }
 
     if (!partNumber.trim()) {
-      setError("Part number is required.");
+      setError("Please enter the part number.");
+      return;
+    }
+
+    const parsedQuantity = Number(quantity);
+
+    if (
+      quantity.trim() === "" ||
+      !Number.isFinite(parsedQuantity) ||
+      !Number.isInteger(parsedQuantity) ||
+      parsedQuantity < 0
+    ) {
+      setError(
+        "Quantity must be a whole number greater than or equal to 0."
+      );
       return;
     }
 
     if (
-      quantity === "" ||
-      Number(quantity) < 0 ||
-      !Number.isInteger(Number(quantity))
+      unitCost.trim() === "" ||
+      !Number.isFinite(Number(unitCost)) ||
+      Number(unitCost) < 0
     ) {
-      setError("Please enter a valid quantity.");
+      setError(
+        "Please enter a valid Unit Cost greater than or equal to 0."
+      );
       return;
     }
 
-    const part = {
-  name: name.trim(),
-  partNumber: partNumber.trim(),
-  description: description.trim(),
-  stockQuantity: Number(quantity),
-};
+    // Validate decimal places using the input string to avoid
+    // floating-point precision problems.
+    const decimalPart = unitCost.split(".")[1] ?? "";
+
+    if (decimalPart.length > 2) {
+      setError(
+        "Unit Cost can have a maximum of two decimal places."
+      );
+      return;
+    }
+
+    const parsedUnitCost = Number(unitCost);
+
+    const partData = {
+      name: name.trim(),
+      partNumber: partNumber.trim(),
+      description: description.trim(),
+      stockQuantity: parsedQuantity,
+      unitCost: Number(parsedUnitCost.toFixed(2)),
+    };
+
+    setLoading(true);
 
     try {
-      setLoading(true);
-
       if (editingId !== null) {
-        await updatePart(editingId, part);
-
+        await updatePart(editingId, partData);
         setSuccess("Part updated successfully.");
       } else {
-        await createPart(part);
-
-        setSuccess("Part created successfully.");
+        await createPart(partData);
+        setSuccess("Part added successfully.");
+        setCurrentPage(0);
       }
 
       clearForm();
 
       await loadParts();
     } catch (err) {
-      console.error(
-        "CREATE / UPDATE PART ERROR:",
-        err
-      );
+      console.error("Failed to save part:", err);
 
       setError(
-        err.response?.data?.message ||
-          "Something went wrong."
+        err?.response?.data?.message ||
+          "Failed to save the part. Please check the details and try again."
       );
     } finally {
       setLoading(false);
     }
   };
 
-  // =========================
-  // EDIT
-  // =========================
+  // =====================================================
+  // EDIT PART
+  // =====================================================
 
   const handleEdit = (part) => {
     setEditingId(part.id);
+    setName(part.name ?? "");
+    setPartNumber(part.partNumber ?? "");
+    setDescription(part.description ?? "");
+    setQuantity(String(part.stockQuantity ?? ""));
 
-    setName(part.name || "");
-    setPartNumber(part.partNumber || "");
-    setDescription(part.description || "");
-
-    setQuantity(
-  part.stockQuantity !== null &&
-    part.stockQuantity !== undefined
-    ? part.stockQuantity
-    : ""
-);
+    setUnitCost(
+      part.unitCost !== null &&
+        part.unitCost !== undefined
+        ? String(part.unitCost)
+        : ""
+    );
 
     setError("");
     setSuccess("");
@@ -201,9 +272,9 @@ const visibleParts = parts.slice(
     });
   };
 
-  // =========================
-  // DELETE
-  // =========================
+  // =====================================================
+  // DELETE PART
+  // =====================================================
 
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
@@ -214,75 +285,86 @@ const visibleParts = parts.slice(
       return;
     }
 
-    try {
-      setError("");
-      setSuccess("");
-      setLoading(true);
+    setError("");
+    setSuccess("");
+    setLoading(true);
 
+    try {
       await deletePart(id);
 
       setSuccess("Part deleted successfully.");
 
       await loadParts();
     } catch (err) {
-      console.error("DELETE PART ERROR:", err);
+      console.error("Failed to delete part:", err);
 
       setError(
-        err.response?.data?.message ||
-          "Unable to delete part."
+        err?.response?.data?.message ||
+          "Failed to delete the part. Please try again."
       );
     } finally {
       setLoading(false);
     }
   };
 
-  // =========================
-  // PAGE
-  // =========================
+  // =====================================================
+  // PAGINATION CONTROLS
+  // =====================================================
+
+  const handlePreviousPage = () => {
+    setCurrentPage((page) => Math.max(0, page - 1));
+  };
+
+  const handleNextPage = () => {
+    setCurrentPage((page) =>
+      Math.min(totalPages - 1, page + 1)
+    );
+  };
+
+  // =====================================================
+  // RENDER
+  // =====================================================
 
   return (
-    <>
-      <Navbar />
-
+    <div className="dashboard-container">
       <Sidebar />
 
-      <main className="parts-page">
+      <div className="main-content">
+        <Navbar />
 
-        {/* HEADER */}
+        <div className="page-content">
+          <h1>Parts Management</h1>
 
-        <div className="parts-header">
-          <div>
-            <span className="eyebrow">
-              MANAGEMENT
-            </span>
+          {/* SUCCESS MESSAGE */}
+          {success && (
+            <div
+              className="success-message"
+              role="status"
+            >
+              {success}
+            </div>
+          )}
 
-            <h1>Parts</h1>
+          {/* ERROR MESSAGE */}
+          {error && (
+            <div
+              className="error-message"
+              role="alert"
+            >
+              {error}
+            </div>
+          )}
 
-            <p>
-              Manage parts used in your
-              Keystone system.
-            </p>
-          </div>
-        </div>
+          {/* ADD / EDIT FORM */}
+          <section className="form-container">
+            <h2>
+              {editingId !== null
+                ? "Edit Part"
+                : "Add New Part"}
+            </h2>
 
-        {/* FORM */}
-
-        <div className="customer-form-card">
-
-          <h2>
-            {editingId !== null
-              ? "Update Part"
-              : "Add Part"}
-          </h2>
-
-          <form onSubmit={handleSubmit}>
-
-            {/* NAME + PART NUMBER */}
-
-            <div className="form-row">
-
+            <form onSubmit={handleSubmit}>
               <div className="form-group">
-
                 <label htmlFor="part-name">
                   Part Name
                 </label>
@@ -290,18 +372,16 @@ const visibleParts = parts.slice(
                 <input
                   id="part-name"
                   type="text"
-                  placeholder="Enter part name"
                   value={name}
-                  onChange={(e) =>
-                    setName(e.target.value)
+                  onChange={(event) =>
+                    setName(event.target.value)
                   }
+                  placeholder="Enter part name"
                   required
                 />
-
               </div>
 
               <div className="form-group">
-
                 <label htmlFor="part-number">
                   Part Number
                 </label>
@@ -309,263 +389,211 @@ const visibleParts = parts.slice(
                 <input
                   id="part-number"
                   type="text"
-                  placeholder="PART-001"
                   value={partNumber}
-                  onChange={(e) =>
-                    setPartNumber(e.target.value)
+                  onChange={(event) =>
+                    setPartNumber(event.target.value)
                   }
+                  placeholder="Enter part number"
                   required
                 />
-
               </div>
 
-            </div>
-
-            {/* DESCRIPTION + QUANTITY */}
-
-            <div className="form-row">
-
               <div className="form-group">
-
-                <label htmlFor="description">
+                <label htmlFor="part-description">
                   Description
                 </label>
 
-                <input
-                  id="description"
-                  type="text"
-                  placeholder="Part description"
+                <textarea
+                  id="part-description"
                   value={description}
-                  onChange={(e) =>
-                    setDescription(e.target.value)
+                  onChange={(event) =>
+                    setDescription(event.target.value)
                   }
+                  placeholder="Enter part description"
+                  rows={3}
                 />
-
               </div>
 
               <div className="form-group">
-
-                <label htmlFor="quantity">
-                  Quantity
+                <label htmlFor="part-quantity">
+                  Stock Quantity
                 </label>
 
                 <input
-                  id="quantity"
+                  id="part-quantity"
                   type="number"
                   min="0"
                   step="1"
-                  placeholder="0"
                   value={quantity}
-                  onChange={(e) =>
-                    setQuantity(e.target.value)
+                  onChange={(event) =>
+                    setQuantity(event.target.value)
                   }
+                  placeholder="Enter stock quantity"
                   required
                 />
-
               </div>
 
-            </div>
+              {/* UNIT COST FIELD */}
+              <div className="form-group">
+                <label htmlFor="part-unit-cost">
+                  Unit Cost ({"\u20B9"} per item)
+                </label>
 
-            {/* ERROR */}
+                <input
+                  id="part-unit-cost"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={unitCost}
+                  onChange={(event) =>
+                    setUnitCost(event.target.value)
+                  }
+                  placeholder="Enter unit cost, e.g. 250.00"
+                  required
+                />
+              </div>
 
-            {error && (
-              <p className="error-message">
-                {error}
-              </p>
-            )}
-
-            {/* SUCCESS */}
-
-            {success && (
-              <p className="success-message">
-                {success}
-              </p>
-            )}
-
-            {/* BUTTONS */}
-
-            <div className="form-buttons">
-
-              <button
-                type="submit"
-                className="primary-button"
-                disabled={loading}
-              >
-                {loading
-                  ? "Saving..."
-                  : editingId !== null
-                  ? "Update Part"
-                  : "Add Part"}
-              </button>
-
-              {editingId !== null && (
+              {/* FORM BUTTONS */}
+              <div className="form-actions">
                 <button
-                  type="button"
-                  className="cancel-button"
-                  onClick={clearForm}
+                  type="submit"
                   disabled={loading}
                 >
-                  Cancel
+                  {loading
+                    ? "Saving..."
+                    : editingId !== null
+                    ? "Update Part"
+                    : "Add Part"}
                 </button>
-              )}
 
-            </div>
+                {editingId !== null && (
+                  <button
+                    type="button"
+                    onClick={clearForm}
+                    disabled={loading}
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
+            </form>
+          </section>
 
-          </form>
-        </div>
-
-        {/* TABLE */}
-
-        <div className="customer-table-card">
-
-          <div className="table-header">
-
+          {/* PARTS TABLE */}
+          <section className="table-container">
             <h2>Parts List</h2>
 
-            <span>
-              {parts.length} Parts
-            </span>
-
-          </div>
-
-          {/* LOADING */}
-
-          {loading && parts.length === 0 ? (
-
-            <div className="loading-state">
+            {loading && parts.length === 0 ? (
               <p>Loading parts...</p>
-            </div>
-
-          ) : parts.length === 0 ? (
-
-            /* EMPTY */
-
-            <div className="empty-state">
+            ) : parts.length === 0 ? (
               <p>No parts found.</p>
-            </div>
+            ) : (
+              <>
+                <div className="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Part Number</th>
+                        <th>Description</th>
+                        <th>Quantity</th>
+                        <th>
+                          Unit Cost ({"\u20B9"})
+                        </th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
 
-          ) : (
+                    <tbody>
+                      {visibleParts.map((part) => (
+                        <tr key={part.id}>
+                          <td>{part.id}</td>
 
-            /* TABLE */
+                          <td>{part.name}</td>
 
-            <div className="table-container">
+                          <td>{part.partNumber}</td>
 
-              <table>
+                          <td>
+                            {part.description || "\u2014"}
+                          </td>
 
-                <thead>
+                          <td>
+                            <span className="quantity-badge">
+                              {part.stockQuantity ?? 0}
+                            </span>
+                          </td>
 
-                  <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Part Number</th>
-                    <th>Description</th>
-                    <th>Quantity</th>
-                    <th>Actions</th>
-                  </tr>
+                          <td>
+                            {part.unitCost !== null &&
+                            part.unitCost !== undefined &&
+                            part.unitCost !== "" &&
+                            Number.isFinite(
+                              Number(part.unitCost)
+                            )
+                              ? `\u20B9${Number(
+                                  part.unitCost
+                                ).toFixed(2)}`
+                              : "Not set"}
+                          </td>
 
-                </thead>
+                          <td>
+                            <button
+                              type="button"
+                              onClick={() => handleEdit(part)}
+                              disabled={loading}
+                            >
+                              Edit
+                            </button>
 
-                <tbody>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleDelete(part.id)
+                              }
+                              disabled={loading}
+                            >
+                              Delete
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
 
-                 {visibleParts.map((part) => (
+                {/* PAGINATION */}
+                <div className="pagination">
+                  <button
+                    type="button"
+                    onClick={handlePreviousPage}
+                    disabled={safePage === 0 || loading}
+                  >
+                    Previous
+                  </button>
 
-                    <tr key={part.id}>
+                  <span>
+                    Page {safePage + 1} of {totalPages}
+                  </span>
 
-                      <td>
-                        {part.id}
-                      </td>
-
-                      <td>
-                        <strong>
-                          {part.name}
-                        </strong>
-                      </td>
-
-                      <td>
-                        {part.partNumber}
-                      </td>
-
-                      <td>
-                        {part.description || "-"}
-                      </td>
-
-                      <td>
-                        <span className="quantity-badge">
-                         {part.stockQuantity}
-                        </span>
-                      </td>
-
-                      <td>
-
-                        <div className="action-buttons">
-
-                          <button
-                            type="button"
-                            className="edit-button"
-                            onClick={() =>
-                              handleEdit(part)
-                            }
-                            disabled={loading}
-                          >
-                            Edit
-                          </button>
-
-                          <button
-                            type="button"
-                            className="delete-button"
-                            onClick={() =>
-                              handleDelete(part.id)
-                            }
-                            disabled={loading}
-                          >
-                            Delete
-                          </button>
-
-                        </div>
-
-                      </td>
-
-                    </tr>
-
-                  ))}
-
-                </tbody>
-
-              </table>
-
-              <div className="pagination-controls">
-  <button
-    type="button"
-    onClick={() => setCurrentPage((page) => page - 1)}
-    disabled={currentPage === 0 || loading}
-  >
-    Previous
-  </button>
-
-  <span>
-    Page {currentPage + 1} of {totalPages}
-  </span>
-
-  <button
-    type="button"
-    onClick={() => setCurrentPage((page) => page + 1)}
-    disabled={currentPage >= totalPages - 1 || loading}
-  >
-    Next
-  </button>
-</div>
-
-            </div>
-           
-
-          )}
-
+                  <button
+                    type="button"
+                    onClick={handleNextPage}
+                    disabled={
+                      safePage >= totalPages - 1 ||
+                      loading
+                    }
+                  >
+                    Next
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
         </div>
-
-      </main>
-    </>
+      </div>
+    </div>
   );
-}
+};
 
 export default Part;
-
