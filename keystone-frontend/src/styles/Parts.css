@@ -1858,3 +1858,18 @@
         text-align: center;
     }
 }
+    /* =========================================================
+   KEYSTONE PARTS — PREMIUM DARK MODE REFINEMENT
+   Consistent with the Kanban indigo / purple theme
+   ========================================================= */
+@media (max-width: 600px) {
+    .dark-theme .table-container th,
+    .dark-theme .table-container td {
+        padding: 13px 12px;
+    }
+
+    .dark-theme .pagination-controls {
+        gap: 10px;
+        padding: 14px 8px;
+    }
+}
